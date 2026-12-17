@@ -1,0 +1,5 @@
+{"id":"packs","model":"squad","detail":"summary","config":{"a":"mixed","b":"aoe","mode":"pack","count":3,"seed":53}}
+{"id":"one-slot","model":"squad","detail":"summary","config":{"a":[{"id":"A50a3","level":250,"marks":{"soul_split":5}}],"b":[{"id":"A50a3","level":250,"marks":{"soul_split":5,"transfer":5}}],"mode":"boss","count":3,"atk":0,"hp":24000}}
+{"id":"late","model":"ice","detail":"summary","config":{"wave":1300,"limit":1200,"seed":53,"count":3}}
+{"id":"six-teams","model":"measured","config":{"seeds":[53,54,55]}}
+{"id":"group","model":"waves","config":{"wave":995}}

@@ -16,6 +16,9 @@ header>div,.top,.legend,.buttons,.metricHeader,.tabs,.row{display:flex;align-ite
 header>div{height:60px}
 header svg{color:#81e0ce}
 header strong{font-size:19px;letter-spacing:-.5px}
+header a{font-size:14px;color:#cadae1;text-decoration:none;padding:16px 6px;border-bottom:3px solid transparent}
+header a[aria-current],header a:hover{color:#fff;border-color:#80dbbe}
+@media(max-width:570px){header .right{display:none} header a{padding:14px 2px;font-size:13px}}
 header span{color:#c0d2dc;font-size:13px}
 .right{margin-left:auto}
 header .right{color:#9be2d5;font-size:12px;letter-spacing:.5px}
@@ -91,7 +94,7 @@ footer{font-size:12px;color:var(--dim);margin:16px 2px 0;max-width:1000px}
 <body>
 <header><div>
 <svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 1 29 8v16l-13 7L3 24V8zM16 1v30M3 8l26 16M29 8 3 24M10 5l6 4 6-4M10 27l6-4 6 4"/></svg>
-<strong>IceEnv</strong><span>Boss wave lab</span><span class="right">LOCAL · SURROGATE MODEL</span>
+<strong>IceEnv</strong><a href="/engine">Battle</a><a href="/" aria-current="page">Boss waves</a><a href="/squad">Squad lab</a><span class="right">LOCAL · SURROGATE MODEL</span>
 </div></header>
 <main>
 <div class="top">

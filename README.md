@@ -1,18 +1,32 @@
 # Slotbound Lab
 
-An independent Python environment for testing late-game imprint strategies in **Slotbound**. Pick a loadout before battle, simulate automatic combat, and measure how the result changes with seed, proximity and control gaps. No game installation or API key required.
+Test Slotbound battle hypotheses with a local dashboard or a JSON Lines API. Inspect a recorded encounter, compare teams on identical enemy schedules and audit per-unit damage, healing and incoming hits. **The portable combat models are approximations.** The original game and the separate local adapter are excluded.
 
-## Run your first experiment
+## Start here
 
-Python 3.9+ and the standard library are enough.
+Use Python 3.9+ and the standard library. No package installation or API key is required.
 
 ```sh
 git clone https://github.com/Xyntax/slotbound-lab.git
 cd slotbound-lab
+python3 experiments.py --demo
 python3 sandbox.py
 ```
 
-Open the local URL printed by the server. Compare the default team with one that has no Soul Split, vary the number of holders, then export JSON or CSV. Press Control-C to stop. See the [dashboard guide](sandbox.md).
+Open the printed local URL for the tool you want. Press Control-C to stop the server.
+
+| Goal | Entry point | What it uses |
+|---|---|---|
+| [Test your own formations](squad.md) | **Squad lab** at `/squad` | Two squads of 1–8, editable positions, 155 forms, 125 reduced skill profiles, 33 imprints, five synthetic encounter types |
+| [Inspect movement and combat counters](battle.md) | **Battle lab** at `/engine` | Replay an isolated battle or import a report. New engine runs require an external adapter |
+| [Automate experiments](AGENTS.md) | `python3 experiments.py --schema` | Machine-readable requests, catalog, batch examples, per-seat diagnostics and explicit errors |
+| [Check a report](battle.md) | `python3 audit.py` | Compare panel values against observed counters and inspect missing evidence |
+| [Stress-test four Stage 6 bosses](env.md) | **Boss waves** at `/` | Calibrated approximation with eight fixed Seraphs |
+| [Inspect group-wave outcomes](mob_tests.md) | `{"model":"waves"}` on stdin | Recorded trials. Extended time windows count once |
+
+**For coding agents**, start with [AGENTS.md](AGENTS.md) and [the sample batch](examples/requests.jsonl). **For players**, follow the [dashboard guide](sandbox.md). Use the Battle tab to isolate what happened in a report. Use the Squad tab to explore alternatives. A synthetic trigger cannot confirm an undocumented in-game interaction.
+
+## Earlier research
 
 | Experiment | Command | What changes |
 |---|---|---|
@@ -28,7 +42,7 @@ Open the local URL printed by the server. Compare the default team with one that
 python3 env.py --wave 1000 --seeds 53 54 55
 python3 env.py --wave 1300 --limit 1200 --proximity 0.8
 python3 env.py --validate data
-python3 -m unittest -v env_test experiment_test
+python3 -m unittest -v env_test experiment_test test_squad test_experiments test_dashboard
 ```
 
 The first command after changing directories compares eight loadouts on paired seeds. Drop `--proximity` below 1 to ask how much the result depends on keeping the split soul close. A run that hits the observation limit is **censored**. Its eventual outcome is unknown.
@@ -52,7 +66,7 @@ Use `IceEnv.reset(seed)`, `step(build)`, then `step()` for half-second observati
 
 **Eight Seraphs with two Volley users** had the lowest mean time among the six lineups that completed all three paired tests. Each carried **Timeless, Earthquake, Transfer and Shadow Clone**. The fifth imprint was **Majesty ×1, Soul Split ×2, Volley ×2 and Bash ×3**, all rank V. This took **352.95 s** on average, saving **4.94 s** over the baseline. Buildup was faster on seed 54. A seventh team timed out during screening. [Check all 19 observations](comparison.md).
 
-The wave-1300 replay uses the **baseline** with five Bash and no Volley. The two-Volley variant was tested at wave 1000 only. The measured comparisons include classes and imprints outside the action set of the public model. Use `compare_builds.py` to inspect those observations, and `env.py` for new simulations within its narrower action space.
+The wave-1300 replay uses the **baseline** with five Bash and no Volley. The Volley variant has no wave-1300 observation. Both teams lost the [wave-995 group trials](mob_tests.md). The measured comparisons include classes and imprints outside the action set of IceEnv. Use `compare_builds.py` to inspect those observations, and `env.py` for new simulations within its narrower action space.
 
 ## What the evidence supports
 
@@ -69,6 +83,6 @@ The reference setup is an isolated Stage 6 boss fight with eight three-star leve
 ## Scope and reproducibility
 
 - **Reference data** in [data](data/) came from isolated offline experiments using selected local combat logic, substitute display and random-number interfaces, and synthetic starting conditions. Each fight starts directly at a specified wave. No campaign progression, leaderboard submission, or proof that all the materials can be obtained in a run.
-- **The public simulator** is a data-calibrated approximation. It models the fixed Seraph lineup on four Stage 6 boss encounters at waves 1000, 1100, 1200 and 1300. It does not simulate every class, movement, items, incoming damage, or acquisition. Its random stream differs from the reference experiments. Its predictions are separate from the recorded outcomes.
+- **The IceEnv simulator** is a data-calibrated approximation. It models the fixed Seraph lineup on four Stage 6 boss encounters at waves 1000, 1100, 1200 and 1300. It does not simulate every class, movement, items, incoming damage, or acquisition. Its random stream differs from the reference experiments. Its predictions are separate from the recorded outcomes.
 - **Test generalization** by withholding entire encounters. The two observation windows at wave 1300 describe the same setup. Frames from one fight are correlated. Report both clears and censored observations, plus sensitivity to assumptions, before comparing policies.
 - Game code, assets, saves, local readers and executable game components are excluded. No connection to Steam or the game is made at runtime. This project is independent of [Optima Arch and Slotbound](https://store.steampowered.com/app/4459590/Slotbound/).

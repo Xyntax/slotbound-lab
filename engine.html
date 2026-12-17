@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>IceEnv · Battle lab</title>
+<link rel="icon" href="data:,">
+<style nonce="__NONCE__">
+:root{--ink:#172d38;--muted:#536a76;--paper:#f1f5f5;--rule:#d9e3e4;--a:#00786b;--b:#b84c1d;--tint:#e8f6f2;--focus:var(--a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+body.editB{--focus:var(--b);--tint:#fff1e9}
+header{background:#132733;color:#fff}
+main,nav{max-width:1460px;margin:auto;padding:0 clamp(14px,2.8vw,42px)}
+nav,.row,.line,.actions,.tabs,.legend{display:flex;align-items:center;gap:10px}
+nav{height:60px}
+nav svg{color:#81e0ce;flex:none}
+nav strong{font-size:19px;letter-spacing:-.5px;margin-right:12px}
+nav a{color:#cadae1;text-decoration:none;padding:18px 10px;font-weight:500;border-bottom:3px solid transparent}
+nav a[aria-current],nav a:hover{color:#fff;border-color:#80dbbe}
+nav small{margin-left:auto;color:#a2dbcc;letter-spacing:1px}
+main{padding-top:24px;padding-bottom:42px}
+.line{justify-content:space-between;flex-wrap:wrap}
+.actions{gap:7px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,2.4vw,34px);letter-spacing:-1px;line-height:1.18}
+h2{font-size:17px;letter-spacing:-.35px}
+h3{font-size:13px}
+p,small{color:var(--muted)}
+p{font-size:13px}
+small,.micro{font-size:12px}
+.intro p{margin-top:5px}
+button,input,select,.jump{background:#fff;color:inherit;font:inherit;font-size:14px;border:1px solid #c7d4d6;border-radius:7px;padding:7px 9px;min-width:0}
+button,.jump{font-weight:600;font-size:13px;cursor:pointer;text-decoration:none}
+select{cursor:pointer}
+button:hover,select:hover,.jump:hover{color:var(--a);border-color:var(--a)}
+button:disabled,select:disabled,input:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #259eac;outline-offset:2px}
+input:invalid{border-color:#c64925}
+label{font-size:12.5px;display:block;min-width:0}
+label input,label select{display:block;width:100%;margin-top:4px;height:36px}
+input[type=search]{width:100%}
+#layout{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:18px;margin-top:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--rule);border-radius:13px;box-shadow:0 1px 3px #0f3b4605;min-width:0}
+.panel>section,.panel>details,.section{padding:16px 19px}
+.panel>section+section,.panel>details{border-top:1px solid var(--rule)}
+section,aside,form{min-width:0}
+aside{display:grid;gap:14px}
+.tabs{gap:3px;background:var(--paper);border-radius:8px;padding:3px}
+.tabs button{border:1px solid transparent;background:none;font-size:12px;padding:5px 10px;color:var(--muted)}
+.tabs button[aria-pressed=true]{background:#fff;border-color:var(--rule);color:var(--ink);box-shadow:0 1px 3px #142a3320}
+#sideA[aria-pressed=true],.a{color:var(--a)}
+#sideB[aria-pressed=true],.b{color:var(--b)}
+#presets{flex:1}
+#loadRow{margin-top:12px}
+#roster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+#roster button{padding:8px;text-align:left;line-height:1.4;min-height:72px;border-color:var(--rule)}
+#roster button[aria-pressed=true]{color:var(--focus);border-color:var(--focus);background:var(--tint);box-shadow:inset 0 0 0 1px var(--focus)}
+#roster button:hover{border-color:var(--focus)}
+#roster b,#roster small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#roster b{font-size:13px}
+#roster small{font-weight:400;font-size:11px;margin-top:3px}
+#roster .add{border-style:dashed;text-align:center;color:var(--a)}
+#roster .vacant{background:#f7f9f9;border-radius:7px;border:1px dashed #dce4e6}
+#unitTitle{color:var(--focus)}
+#filters,.mark,.grid2,.grid4,.formation{display:grid;gap:9px;align-items:end}
+#filters{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) 86px;margin:13px 0}
+.grid2{grid-template-columns:1fr 1fr}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}
+.grid4>label{overflow-wrap:anywhere}
+#base{background:#f3f7f7;padding:9px 12px;border-radius:7px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#base span{display:block;font-size:11px;color:var(--muted)}
+#base b{font-size:15px}
+#ability{margin:8px 0 12px}
+#marks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}
+.mark{grid-template-columns:minmax(0,1fr) 56px;gap:5px}
+.mark select{font-size:13px;height:34px;padding:4px 5px}
+#limitations,.warn{color:#984015}
+.formation{grid-template-columns:minmax(0,1fr) 125px;align-items:center;margin-top:10px}
+canvas{display:block;width:100%}
+#field{background:#eff6f5;border-radius:8px;height:155px;touch-action:none;cursor:crosshair;border:1px solid #d0dfdf}
+#plot{height:208px;cursor:crosshair;margin:7px 0 2px}
+#coord{display:grid;gap:8px}
+#state{font-size:12px;min-height:18px;margin-top:7px}
+.primary{background:#00786b;border-color:#00786b;color:#fff;width:100%;padding:10px;margin-top:14px}
+.primary:hover{background:#00665c;color:#fff}
+#scenario{font-weight:600}
+#conditions p{margin:9px 0 0;font-size:12px}
+#alert{padding:9px 12px;color:#834014;background:#fff4dd;border-radius:7px;font-size:13px;margin-top:12px}
+[hidden]{display:none!important}
+#report{min-width:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:right;white-space:nowrap;padding:6px 7px}
+th{font-size:12px;color:var(--muted)}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+tr+tr,thead+tbody{border-top:1px solid #e6edee}
+#metrics{margin:5px 0 10px}
+#metrics td:not(:first-child){font-weight:600}
+#metrics td:nth-child(2){color:var(--a)}
+#metrics td:nth-child(3){color:var(--b)}
+#paired{background:#eff5f4;padding:8px 10px;border-radius:6px;color:var(--ink)}
+#subtitle{display:block;margin-top:3px}
+.legend{gap:15px;margin-top:8px;font-size:12px}
+.legend span:before{display:inline-block;width:19px;border-top:3px solid;vertical-align:middle;content:"";margin-right:5px}
+.legend .b:before{border-top-style:dashed}
+summary{cursor:pointer;font-weight:600;font-size:13px}
+details p,details table{margin-top:9px}
+ul{margin:6px 0 0;padding-left:19px;color:var(--muted);font-size:13px}
+#notes{max-height:180px;overflow:auto}
+#fieldHint,#probe{font-size:12px}
+footer{color:var(--muted);font-size:12px;margin-top:16px}
+.jump{display:none}
+@media(min-width:1480px){#field{height:180px}#plot{height:236px}}
+@media(max-width:1120px){.panel>section,.panel>details,.section{padding:14px}#layout{gap:12px}.grid4{gap:6px}#marks{grid-template-columns:1fr}.mark{grid-template-columns:1fr 80px}.formation{grid-template-columns:1fr 90px}#filters{grid-template-columns:minmax(0,1fr) 80px}#filters label:first-child{grid-column:1/-1}.actions button{font-size:12px}.grid4 input{padding-left:5px;padding-right:4px}}
+@media(max-width:900px){#layout{grid-template-columns:1fr}main{max-width:760px}.jump{display:inline-block}.intro{align-items:start}.intro .actions{margin-top:2px}#filters{grid-template-columns:1fr 1.5fr 84px}#filters label:first-child{grid-column:auto}#marks{grid-template-columns:1fr 1fr}.mark{grid-template-columns:minmax(0,1fr) 55px}#experiment{scroll-margin:10px}nav small{display:none}}
+@media(max-width:570px){nav{gap:5px;height:54px}nav strong{font-size:16px;margin-right:4px}nav a{font-size:13px;padding:16px 7px}nav svg{width:23px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.actions{gap:5px}#marks{grid-template-columns:1fr}.mark{grid-template-columns:1fr 76px}#roster{grid-template-columns:repeat(2,minmax(0,1fr))}#roster button{min-height:50px;padding:6px 8px}#filters{grid-template-columns:minmax(0,1fr) 82px}#filters label:first-child{grid-column:1/-1}#field{height:132px}.formation{grid-template-columns:minmax(0,1fr) 76px}#base b{font-size:13px}#base{padding:7px;gap:4px}.line{gap:7px}input,select,label input,label select,.mark select{font-size:16px;height:39px}button{min-height:35px}.tabs button{padding:5px 8px}#loadRow{gap:6px}#layout{margin-top:14px}.panel>section,.panel>details,.section{padding:12px}h2{font-size:16px}main{padding-top:17px}#metrics td{font-size:12px}}
+
+#layout{grid-template-columns:minmax(0,.94fr) minmax(0,1.12fr)}
+#aw{display:grid;gap:5px;margin-top:8px}
+#aw label{display:grid;grid-template-columns:65px minmax(0,1fr);align-items:center}
+#aw select{margin-top:0}
+#awNotes{margin:6px 0 0}
+#replay{background:#102d39;border:1px solid #1b414c;border-radius:9px;margin:9px 0;aspect-ratio:2.04;width:100%;height:auto;min-height:185px;cursor:crosshair}
+#seek{accent-color:#00786b;cursor:pointer;width:100%;height:24px;display:block;padding:0}
+#play{background:var(--a);color:white;border-color:var(--a);min-width:66px}
+#clock{font-size:13px;font-weight:650}
+#metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#metrics div{background:#f2f6f6;border-radius:7px;padding:8px}
+#metrics b{display:block;font-size:17px;letter-spacing:-.4px}
+#metrics small{font-size:11px}
+#probe{min-height:19px}
+#overview{margin:10px 0}
+#timeline{height:91px;cursor:pointer;background:#f6f9f9;border-radius:7px}
+#entities,#eventRows{max-height:206px}
+#eventRows th,#entities th{position:sticky;top:0;background:var(--paper)}
+#snapText{font-size:12px}
+details .scroll{max-height:365px}
+#outcome{font-size:19px}
+#catalogStatus{margin-bottom:10px}
+#unitLabel{margin-top:3px}
+#empty{background:#fcfefd}
+#empty p{margin-top:6px}
+@media(max-width:900px){#layout{grid-template-columns:1fr}nav{gap:5px}#field{height:170px}nav strong{margin-right:2px}}
+@media(max-width:550px){nav strong{display:none}nav a{padding:15px 5px;font-size:12px}#metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#metrics b{font-size:15px}#replay{min-height:180px}.legend{gap:9px}.actions select{height:35px;font-size:14px}#aw select{font-size:14px}}
+#savedBox hr{border:0;border-top:1px solid var(--rule);margin:12px 0}
+#savedRuns{margin-top:8px;display:grid}
+.savedGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,95px) minmax(60px,95px);gap:6px;align-items:center;margin:6px 0}
+.savedGrid input{width:100%}
+.savedGrid small{overflow-wrap:anywhere}
+#savedRuns details{padding:5px 0}
+#eventJump{margin-bottom:8px}
+#liveA:before{border-color:var(--a)}
+#eventJump{margin-top:7px}
+#clock,#sample{font-family:ui-monospace,monospace}
+#events button{border:none;background:var(--paper);font-size:12px;padding:2px 6px}
+#timeLabel{white-space:nowrap}
+#layout.readonly{grid-template-columns:minmax(0,1fr)}
+body.readonly main{max-width:1050px}
+#readOnlyNote{background:#e3f4ef;border:1px solid #c2e5dd;color:#175f55;padding:10px 13px;border-radius:9px;margin-top:16px;font-size:13px}
+#readOnlyNote a{color:inherit;font-weight:650}
+#trackSummary{font-size:12px;margin-top:6px}
+#probe,#notes,.panel p{overflow-wrap:anywhere}
+#replay{touch-action:pan-y}
+</style>
+</head>
+<body>
+<header><nav>
+<svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 1 29 8v16l-13 7L3 24V8zM16 1v30M3 8 29 24M29 8 3 24M10 5l6 4 6-4M10 27l6-4 6 4"/></svg>
+<strong>IceEnv</strong><a href="/">Boss waves</a><a href="/squad">Squad lab</a><a href="/engine" aria-current="page">Battle lab</a><small>OPTIONAL · LOCAL ONLY</small>
+</nav></header>
+<main>
+<div class="line intro">
+<div><h1>Single-wave battle lab</h1><p id="introText">Set the team and starting positions, simulate a wave, then inspect the sampled battle.</p></div>
+<div class="actions">
+<button id="import">Import setup</button>
+<button id="showSample" hidden>Open sample</button><button id="openReport" disabled>Open report</button><input type="file" id="reportFile" accept=".json,application/json" hidden><input type="file" id="file" accept="application/json,.json" hidden>
+<button id="save" disabled>Save setup</button>
+<a id="jump" class="jump" href="#experiment">Run ↓</a>
+</div></div>
+<div id="readOnlyNote" hidden>Replay mode · This server has no external battle adapter. Explore the bundled simulation or open a report directly in your browser. To test custom lineups with a simplified model, use the <a href="/squad">Squad lab</a>.</div>
+<div id="alert" role="alert" hidden></div>
+<div id="layout" hidden>
+<form id="editor" class="panel">
+<section>
+<div class="line">
+
+<h2 id="teamLabel">Your squad</h2><button type="button" id="undo" disabled>Undo edit</button>
+</div>
+<div class="row" id="loadRow"><select id="presets" aria-label="Squad preset"></select><button type="button" id="load">Load preset</button></div>
+<div id="roster" aria-label="Unit slots"></div>
+</section>
+<section>
+<div class="line"><h2 id="unitTitle">Selected unit</h2><div class="actions">
+<button type="button" id="duplicate">Duplicate</button><button type="button" id="remove">Remove</button>
+</div></div>
+<div id="filters">
+<label>Find a form<input type="search" id="search" placeholder="Name, ID, faction…" autocomplete="off"></label>
+<label><span id="matches">Unit form</span><select id="form"></select></label>
+<label>Level<input id="level" type="number" min="1" max="50000" required></label>
+</div>
+<div id="base"></div>
+<p id="ability"></p><p class="warn micro" id="promotion" hidden></p>
+<div class="line"><h3>Imprints</h3><small id="capacity"></small></div>
+<div id="marks"></div>
+<div class="line"><h3>Awakening order</h3><button id="autoAw" type="button">Use defaults</button></div>
+<div id="aw"></div><p class="micro" id="awNotes"></p>
+</section>
+<section>
+<div class="line"><h2>Starting positions</h2><small>Enemies approach from the right</small></div>
+<div class="formation">
+<canvas id="field" aria-label="Squad positions. Select a numbered unit above and use X and Y to move it."></canvas>
+<div id="coord"><label>X · 234–394<input id="x" type="number" step="any" min="234" max="394" required></label><label>Y · 174–244<input id="y" type="number" step="any" min="174" max="244" required></label></div>
+</div>
+<p id="fieldHint">Drag a numbered unit or tap empty space to move the selected unit.</p>
+</section>
+<details><summary>What this experiment covers</summary>
+<p>Each roster slot accepts a unit form, its level, placement, imprints and eligible awakening choices. The class skill follows the chosen form. Positions, starting stats and active skills can change when the battle initializes. Check the resolved roster after a run.</p>
+<p>These are isolated encounters. The setup does not model campaign costs, prior waves or whether a given team is attainable. A local simulation cannot establish a leaderboard result. Changing the playback rate only changes the display.</p>
+</details></form>
+<aside>
+<form id="experiment" class="panel">
+<section id="conditions">
+<div class="line"><h2>Encounter</h2><small>One automatic battle</small></div>
+<div class="grid4">
+<label>Stage<select id="stage"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option></select></label>
+<label>Wave<input id="wave" type="number" min="1" max="1500" value="100" required></label>
+<label>Seed<input id="seed" type="number" min="0" max="2147483600" value="53" required></label>
+<label>Time limit (s)<input id="limit" type="number" min="5" max="1200" value="450" required></label>
+</div><div class="grid2">
+<label>Random source<select id="rng"><option value="native">Native</option><option value="compat">Compatibility</option></select></label>
+<label>Sample every N ticks<input id="stride" type="number" min="1" max="600" value="1" required></label>
+</div>
+<p>Set the sample interval to 1 for every available update. Larger intervals reduce report size and can hide brief effects. Keep the random source and seed fixed for comparisons.</p>
+<button type="submit" class="primary" id="run">Simulate battle</button>
+<div id="state" role="status"></div>
+<div id="savedBox" hidden><hr><h3>Saved formation</h3>
+<p>Run the saved formation with its own stage and wave. Only seed, random source, time limit and sampling interval above apply. The editor stays separate.</p>
+<div class="actions" id="savedRuns"></div></div>
+</section>
+</form>
+<section class="panel section" id="empty"><h2>Battle playback</h2><p>Run the encounter to see movement, health and each unit’s measured performance. No battle starts on page load.</p></section>
+<section id="report" class="panel" hidden>
+<section>
+<div class="line"><h2 id="outcome">Battle result</h2><div class="actions"><button id="csv">Unit CSV</button><button id="json">Report JSON</button></div></div>
+<p id="runInfo"></p><div id="metrics"></div><p id="forces"></p>
+</section>
+<section>
+<div id="playback"><div class="line"><h2>Battle playback</h2><span id="clock"></span></div>
+<div class="legend"><span class="a" id="liveA">Allies</span><span class="b" id="liveE">Enemies</span><small id="sample"></small></div>
+<canvas id="replay" tabindex="0" aria-label="Battle position samples. Use the arrow keys to step through the battle or Space to play or pause."></canvas>
+<div class="line"><div class="actions"><button id="play">Play</button><button id="back" aria-label="Previous sample">−1</button><button id="next" aria-label="Next sample">+1</button><button id="restart">Start</button></div>
+<div class="actions"><select id="speed" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="30">30×</option></select></div></div>
+<input aria-label="Battle sample" id="seek" type="range" min="0" max="1" step="1" value="0">
+<p id="trackSummary"></p><p id="probe">Inspect any marker to read its coordinates and HP.</p>
+<div class="line" id="overview"><h3>Health timeline</h3><small>Click to seek</small></div>
+<canvas id="timeline" aria-label="Live allies and enemies’ aggregate remaining health as fractions of their current maximum health."></canvas>
+<p class="micro">Solid teal shows allies. Dashed orange shows enemies. Each fraction uses only the visible units at that sample. Spawns, deaths and absent units can change the totals.</p></div>
+</section>
+<details><summary>Units at this sample</summary><p id="snapText"></p><div class="scroll" id="entities">
+<table id="sampleTable"><thead><tr><th>Unit</th><th>X</th><th>Y</th><th>HP</th><th>Max HP</th><th>Left</th></tr></thead><tbody></tbody></table>
+</div><p>Ally numbers refer to roster seats. Enemy numbers use entity IDs when recorded, otherwise sample order. Plus signs show allies without a seat. Purple rings mark souls and gold dots mark projectiles. Markers can overlap.</p></details>
+<section><div class="line"><h2>Unit performance</h2><small id="counterStatus"></small></div>
+<div class="scroll"><table id="performance"><thead><tr><th>Unit</th><th>Damage</th><th>Taken</th><th>Healing</th><th>Kills</th></tr></thead><tbody></tbody></table></div>
+<p class="micro" id="counterNote"></p>
+</section>
+<details><summary>More counters</summary><div class="scroll"><table id="extra"><thead><tr><th>Unit</th><th>Skill DMG</th><th>Item DMG</th><th>Item healing</th><th>Shield taken</th><th>Alive ticks</th><th>First down</th><th>Last alive</th><th>Downs</th><th>Returns</th><th>Cast starts</th><th>Skill starts</th></tr></thead><tbody></tbody></table></div>
+<p>Downs and returns count observed state changes. They can differ from the final death count. A cast or activation start does not guarantee a completed action.</p></details>
+<details><summary>Resolved starting roster</summary><div class="scroll"><table id="initial"><thead><tr><th>Unit</th><th>Level</th><th>Rank</th><th>Starting X</th><th>Starting Y</th><th>Max HP</th><th>Attack</th><th>Skill</th><th>Imprints</th><th>Awakenings</th></tr></thead><tbody></tbody></table></div></details>
+<details><summary>Observed events</summary><p id="eventStatus"></p>
+<div class="actions" id="eventJump"><button id="prevPage">Previous</button><small id="pageCount"></small><button id="nextPage">Next</button><button id="allEvents">All events CSV</button></div><div class="scroll" id="eventRows"><table id="events"><thead><tr><th>Time</th><th>Tick</th><th>Seat</th><th>Event</th><th>Value</th><th>Change</th><th>Total</th></tr></thead><tbody></tbody></table></div></details>
+<details open><summary>Reading this run</summary><ul id="notes"></ul></details>
+</section>
+</aside></div><p id="pending">Loading the optional local service…</p>
+<footer>Local research tool · The display uses abstract data markers and samples from the completed simulation. No game graphics or leaderboard submissions.</footer>
+</main>
+<script nonce="__NONCE__">
+'use strict';
+const $=id=>document.getElementById(id);
+const element=(parent,tag,text)=>{
+ const el=document.createElement(tag);
+ if(text!==undefined)el.textContent=text;
+ parent.appendChild(el);return el;
+};
+const option=(parent,id,label)=>{const e=element(parent,'option',label);e.value=id;return e};
+const clean=o=>JSON.parse(JSON.stringify(o));
+const fields=['stage','wave','seed','limit','stride'];
+const bounds={stage:[1,6],wave:[1,1500],seed:[0,2147483600],limit:[5,1200],stride:[1,600]};
+const colors={a:'#00786b',b:'#b84c1d'},roman=['','I','II','III','IV','V'];
+const positions=[[390,175],[390,201],[390,243],[341,175],[341,201],[341,243],[292,175],[292,201]];
+const num=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const compact=n=>Math.abs(n)>=1e8?Number(n).toExponential(3):num(n);
+const sec=n=>n==null?'—':num(n)+' s';
+const upper=s=>s.toUpperCase();
+let catalog,units,markList,teams,side='a',selected=0,report=null,resultCfg=null;
+let undo=[],moving=null,revision=0,pending=false;
+const team=()=>teams[side],unit=()=>team()[selected],formInfo=()=>units.get(unit().id);
+const code=(v)=>typeof v==='string'?v:(v&&v.name_en)||(v&&v.name)||(v&&v.id)||'';
+function note(text,warn=false){$('state').textContent=text;$('state').classList.toggle('warn',warn)}
+function alertText(text=''){$('alert').textContent=text;$('alert').hidden=!text}
+function changed(){
+ revision++;
+ if(!pending)note(report?'Setup changed. Results and downloads still show the last completed run.':'Ready to simulate.',!!report);
+}
+function before(){
+ undo.push({teams:clean(teams),side,selected,settings:settings()});
+ if(undo.length>30)undo.shift();
+ $('undo').disabled=false;
+}
+
+function settings(){
+ const obj={rng:$('rng').value};
+ for(const f of fields)obj[f]=Number($(f).value);
+ return obj;
+}
+function setSettings(obj){for(const f of [...fields,'rng'])$(f).value=obj[f]}
+function configuration(){return {team:clean(team()),...settings()}}
+function checkNumber(v,lo,hi,field,integer=true){
+ if(!Number.isFinite(v)||v<lo||v>hi||(integer&&!Number.isInteger(v)))throw Error(field+' must be '+(integer?'an integer ':'')+'between '+lo+' and '+hi+'.');
+ return v;
+}
+function checkTeam(list){
+ if(!Array.isArray(list)||list.length<1||list.length>8)throw Error('Each squad needs 1 to 8 units.');
+ return list.map(item=>{
+  if(!item||!units.has(item.id))throw Error('Unknown unit ID.');
+  const u=units.get(item.id),marks=item.marks;
+  if(!marks||typeof marks!=='object'||Array.isArray(marks)||Object.keys(marks).length>u.slots)throw Error('Invalid imprint slots on '+u.name+'.');
+  const parsed=Object.create(null);
+  for(const [k,v] of Object.entries(marks)){
+   if(!Object.hasOwn(catalog.marks,k))throw Error('Unknown imprint on '+u.name+'.');
+   parsed[k]=checkNumber(v,1,5,'Imprint level');
+  }
+  const out={id:item.id,level:checkNumber(item.level,1,50000,'Level'),x:checkNumber(item.x,234,394,'X',false),y:checkNumber(item.y,174,244,'Y',false),marks:parsed};
+  if(item.aw!=null){
+   if(!Array.isArray(item.aw)||item.aw.length!==3||new Set(item.aw).size!==3||
+     !item.aw.every(k=>typeof k==='string'&&(u.aw||[]).includes(k)))throw Error('Invalid awakening order for '+u.name+'.');
+   out.aw=[...item.aw];
+  }
+  return out;
+ });
+}
+
+function validate(obj){
+ if(!obj||!['native','compat'].includes(obj.rng))throw Error('Choose an available random source.');
+ const cfg={rng:obj.rng,team:checkTeam(obj.team)};
+ for(const f of fields)cfg[f]=checkNumber(obj[f],...bounds[f],f);
+ return cfg;
+}
+function defaultPosition(){
+ return positions.find(([x,y])=>!team().some(p=>p.x===x&&p.y===y))||positions[0];
+}
+function add(duplicate=false){
+ if(team().length>=8)return;
+ before();
+ const [x,y]=defaultPosition();
+ const m=duplicate?clean(unit()):{id:catalog.units[0].id,level:unit().level,marks:{}};
+ team().push({...m,x,y});selected=team().length-1;redraw();changed();
+ if(!duplicate)$('search').focus();
+}
+function drawRoster(){
+ const grid=$('roster');grid.replaceChildren();$('teamLabel').textContent='Squad · '+team().length+' / 8';
+ team().forEach((p,i)=>{
+  const info=units.get(p.id),btn=element(grid,'button');
+  btn.type='button';btn.setAttribute('aria-pressed',String(i===selected));const keys=Object.keys(p.marks);
+  btn.title=info.name+' · '+info.id+' · '+keys.map(k=>catalog.marks[k]+' '+roman[p.marks[k]]).join(', ');
+  element(btn,'b',(i+1)+'  '+info.name);
+  element(btn,'small','Lv '+p.level+' · '+keys.length+'/'+info.slots+' marks');
+  const last=keys[keys.length-1];
+  element(btn,'small',last?catalog.marks[last]+' '+roman[p.marks[last]]:'Empty');
+  btn.onclick=()=>{selected=i;redraw()};
+ });
+ if(team().length<8){
+  const btn=element(grid,'button','+ Add unit');btn.type='button';btn.className='add';btn.onclick=()=>add();
+  for(let i=team().length+1;i<8;i++)element(grid,'div').className='vacant';
+ }
+ $('duplicate').disabled=team().length>=8;$('remove').disabled=team().length===1;
+}
+function filter(){
+ const term=$('search').value.trim().toLowerCase(),select=$('form');
+ const results=catalog.units.filter(u=>[u.name,u.id,u.grade,u.faction].join(' ').toLowerCase().includes(term));
+ select.replaceChildren();
+ $('matches').textContent='Unit form · '+results.length;
+ if(!results.some(u=>u.id===unit().id))option(select,'',results.length?'Choose a match':'No matches');
+ for(const u of results)option(select,u.id,u.name+' · '+u.id+' · '+u.grade);
+ select.value=results.some(u=>u.id===unit().id)?unit().id:'';
+}
+function setUnit(id){
+ if(!id||!units.has(id)||id===unit().id)return;
+ before();unit().id=id;delete unit().aw;
+ const entries=Object.entries(unit().marks),cap=formInfo().slots;
+ unit().marks=Object.fromEntries(entries.slice(0,cap));redraw();changed();
+ if(entries.length>cap)alertText('The new form has fewer slots. Removed the last '+(entries.length-cap)+' imprint(s). Undo restores the previous unit.');
+}
+function drawLevelWarning(){
+ const value=formInfo().min_level;
+ $('promotion').hidden=!(value>unit().level);
+ $('promotion').textContent='Below the catalog promotion level ('+value+'). Treat this setup as hypothetical.';
+}
+function drawMarks(){
+ const info=formInfo(),grid=$('marks'),entries=Object.entries(unit().marks);
+ grid.replaceChildren();$('capacity').textContent=entries.length+' of '+info.slots+' equipped';
+ for(let i=0;i<info.slots;i++){
+  const [key,value]=entries[i]||['',5];
+  const row=element(grid,'div');row.className='mark';
+  const mark=element(row,'select'),lev=element(row,'select');
+  mark.setAttribute('aria-label','Imprint '+(i+1));lev.setAttribute('aria-label','Imprint '+(i+1)+' rank');
+  option(mark,'','Empty slot');
+  for(const k of markList)if(k===key||!Object.hasOwn(unit().marks,k))option(mark,k,catalog.marks[k]);
+  for(let j=1;j<=5;j++)option(lev,j,roman[j]);
+  mark.value=key;lev.value=value;lev.disabled=!key;
+  mark.onchange=()=>{
+   before();if(mark.value)entries[i]=[mark.value,+lev.value];else entries.splice(i,1);
+   unit().marks=Object.fromEntries(entries.filter(Boolean));drawMarks();drawRoster();changed();
+  };
+  lev.onchange=()=>{before();unit().marks[key]=+lev.value;changed()};
+ }
+}
+function drawAw(){
+ const u=unit(),info=formInfo(),opts=info.aw||[],wrap=$('aw');
+ wrap.replaceChildren();$('autoAw').disabled=!u.aw;
+ if(info.rank!==3||opts.length<3){
+  $('awNotes').textContent='No awakening order is available for this form.';return;
+ }
+ const order=Array.from(new Set([...(u.aw||info.defaults||[]),...opts])).slice(0,3);
+ const unlock=[30,60,100];
+ for(let i=0;i<3;i++){
+  const label=element(wrap,'label','Lv '+unlock[i]);
+  const field=element(label,'select');
+  for(const id of opts){
+   const title=code((catalog.aw_names||{})[id]);
+   option(field,id,id+(title?' · '+title:''));
+  }
+  field.value=order[i];
+  field.onchange=()=>{
+   before();
+   const next=field.value,j=order.indexOf(next);
+   if(j>=0)order[j]=order[i];
+   order[i]=next;u.aw=order;drawAw();changed();
+  };
+ }
+ $('awNotes').textContent=(u.aw?'Custom order. ':'Default order. ')+unlock.filter(n=>u.level>=n).length+' of 3 active by level. Choosing an assigned option swaps positions.';
+}
+$('autoAw').onclick=()=>{before();delete unit().aw;drawAw();changed()};
+function redraw(){
+ alertText();document.body.classList.toggle('editB',side==='b');
+ drawRoster();$('search').value='';filter();
+ const u=unit(),info=formInfo();
+ $('unitTitle').textContent='Seat '+(selected+1)+' · '+info.name;
+ for(const k of ['level','x','y'])$(k).value=u[k];
+ $('base').replaceChildren();
+ for(const [k,label] of [['hp','Base HP'],['atk','Base ATK'],['aspd','Atk / s'],['distance','Reach']]){
+  const el=element($('base'),'div');element(el,'span',label);element(el,'b',num(info[k]));
+ }
+ $('ability').textContent=['Rank '+info.rank,info.grade,code(info.faction)||'No faction','Skill: '+(code(info.skill)||'—')].join(' · ')+' · Skill comes from the selected form.';
+ drawLevelWarning();drawMarks();drawField();drawAw();
+}
+function painter(el){
+ const w=el.clientWidth,h=el.clientHeight,d=Math.min(3,window.devicePixelRatio||1);
+ el.width=w*d;el.height=h*d;
+ const ctx=el.getContext('2d');ctx.scale(d,d);ctx.font='12px system-ui';ctx.textBaseline='middle';ctx.textAlign='center';
+ return {ctx,w,h};
+}
+function geo(canvas){
+ const w=canvas.clientWidth-36,h=canvas.clientHeight-36;
+ return {x:v=>18+(v-234)*w/160,y:v=>18+(v-174)*h/70,
+        ix:v=>Math.round(234+160*Math.max(0,Math.min(1,(v-18)/w))),
+        iy:v=>Math.round(174+70*Math.max(0,Math.min(1,(v-18)/h)))};
+}
+function drawField(){
+ if(!teams)return;
+ const el=$('field'),{ctx,w,h}=painter(el),g=geo(el);
+ ctx.strokeStyle='#d4e6e3';ctx.lineWidth=1;
+ for(let i=0;i<=8;i++){
+  ctx.beginPath();ctx.moveTo(g.x(234+i*20),0);ctx.lineTo(g.x(234+i*20),h);ctx.stroke();
+ }
+ for(let i=0;i<=7;i++){
+  ctx.beginPath();ctx.moveTo(0,g.y(174+i*10));ctx.lineTo(w,g.y(174+i*10));ctx.stroke();
+ }
+ const draw=i=>{
+  const u=team()[i],x=g.x(u.x),y=g.y(u.y),active=i===selected;
+  ctx.beginPath();ctx.arc(x,y,active?13:11,0,2*Math.PI);
+  ctx.fillStyle=active?colors[side]:'#fff';ctx.fill();ctx.strokeStyle=colors[side];ctx.lineWidth=active?2.5:1.5;ctx.stroke();
+  ctx.fillStyle=active?'#fff':colors[side];ctx.font='bold 12px system-ui';ctx.fillText(String(i+1),x,y+.5);
+ };
+ team().forEach((p,i)=>{if(i!==selected)draw(i)});draw(selected);
+ const overlap=team().some((p,i)=>team().some((q,j)=>j<i&&p.x===q.x&&p.y===q.y));
+ $('fieldHint').textContent=overlap?'Some positions overlap. Select a roster card to move that unit.':'Drag a unit or tap empty space to move the selected unit.';
+}
+function cursor(e,el){
+ const rect=el.getBoundingClientRect();return [e.clientX-rect.left-el.clientLeft,e.clientY-rect.top-el.clientTop];
+}
+function drag(e){
+ if(!moving||moving.id!==e.pointerId)return;
+ const el=$('field'),g=geo(el),[dx,dy]=cursor(e,el),x=g.ix(dx),y=g.iy(dy);
+ if(x===unit().x&&y===unit().y)return;
+ if(!moving.saved){before();moving.saved=true;changed()}
+ unit().x=x;unit().y=y;$('x').value=x;$('y').value=y;drawField();
+}
+$('field').onpointerdown=e=>{
+ if(e.button!==0||moving)return;
+ const el=$('field'),g=geo(el),[x,y]=cursor(e,el);
+ let best=17,hit=-1;
+ team().forEach((p,i)=>{const d=Math.hypot(g.x(p.x)-x,g.y(p.y)-y);if(d<best){best=d;hit=i}});
+ if(hit>=0){selected=hit;redraw()}
+ el.setPointerCapture(e.pointerId);moving={id:e.pointerId,saved:false};
+ if(hit<0)drag(e);
+};
+$('field').onpointermove=drag;
+$('field').onlostpointercapture=()=>{moving=null};
+$('undo').onclick=()=>{
+ const prev=undo.pop();if(!prev)return;
+ teams=prev.teams;side=prev.side;selected=prev.selected;setSettings(prev.settings);
+ $('undo').disabled=!undo.length;redraw();changed();
+};
+$('load').onclick=()=>{
+ try{const next=checkTeam(catalog.presets[$('presets').value].team);
+ before();teams[side]=next;selected=0;redraw();changed()}catch(e){alertText(e.message)}
+};
+$('search').oninput=filter;
+$('search').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const v=Array.from($('form').options).find(o=>o.value);if(v)setUnit(v.value)}};
+$('form').onchange=()=>setUnit($('form').value);
+$('duplicate').onclick=()=>add(true);
+$('remove').onclick=()=>{if(team().length>1){before();team().splice(selected,1);selected=Math.min(selected,team().length-1);redraw();changed()}};
+for(const k of ['x','y','level'])$(k).onchange=()=>{
+ if(!$(k).checkValidity()){$(k).reportValidity();return}
+ if(+$(k).value!==unit()[k]){before();unit()[k]=+$(k).value;drawLevelWarning();drawRoster();drawField();drawAw();changed()}
+};
+$('editor').onsubmit=e=>e.preventDefault();
+$('experiment').oninput=changed;
+function tableRow(body,values){
+ const tr=element(body,'tr');for(const value of values)element(tr,'td',value);
+}
+function download(name,text,mime){
+ const link=element(document.body,'a');link.download=name;
+ const url=URL.createObjectURL(new Blob([text],{type:mime}));
+ link.href=url;link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+function downloadJSON(name,obj){download(name+'.json',JSON.stringify(obj,null,2),'application/json')}
+$('save').onclick=()=>{
+ if(!$('editor').reportValidity()||!$('experiment').reportValidity())return;
+ try{downloadJSON('battle-setup',validate(configuration()))}catch(e){alertText(e.message)}
+};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';
+ if(!file||!catalog)return;
+ try{
+  if(file.size>67108864)throw Error('Choose a setup JSON file smaller than 64 MiB.');
+  const data=JSON.parse(await file.text());
+  if(data.config?.saved||data.saved||data.config?.team?.length>8)throw Error('Saved formations stay separate from the eight-seat editor.');
+  const cfg=validate(data.config||data);
+  before();teams={a:cfg.team};side='a';selected=0;setSettings(cfg);redraw();changed();
+ }catch(error){alertText('Import failed. '+error.message)}
+};
+function quote(v){
+ let s=String(v);if(typeof v==='string'&&/^\s*[=+@-]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';
+}
+function downloadRows(stem,rows){
+ download(stem+'.csv',rows.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n','text/csv;charset=utf-8');
+}
+let samples=[],current=0,playing=false,raf=0,baseTime=0,wall=0,markers=[],boundsView,health=[],savedButtons=[];
+const fmt=n=>n==null?'—':typeof n==='number'?compact(n):String(n);
+const elapsed=t=>Number(t).toFixed(3)+' s';
+const hpText=p=>compact(p[2])+' / '+compact(p[3]);
+const percent=r=>(r*100).toFixed(1)+'%';
+const ratio=p=>p[3]>0?Math.max(0,Math.min(1,p[2]/p[3])):0;
+const shots=()=>report?.telemetry?.seats||[];
+const startData=()=>Array.isArray(report?.initial)?report.initial:[];
+const rosterName=seat=>{
+ const uid=resultCfg?.team?.[seat-1]?.id||startData().find(u=>u.seat===seat)?.id;
+ return units.get(uid)?.name||uid||'Unit';
+};
+function markerName(group,p,i){
+ if(group==='e')return 'Enemy '+(p[5]??i+1);
+ if(!p[4])return 'Ally + '+(p[5]??i+1);
+ return p[4]+' · '+rosterName(p[4])+(p[5]!=null?' #'+p[5]:'');
+}
+function table(id){
+ const b=$(id).tBodies[0];b.replaceChildren();return b;
+}
+function prepareReplay(){
+ samples=Array.isArray(report.trace)?report.trace:[];
+ $('playback').hidden=!samples.length;
+ $('sampleTable').closest('details').hidden=!samples.length;
+ if(!samples.length)return;
+ boundsView={left:218,right:632,top:125,bottom:297};
+ health=[];
+ for(const frame of samples){
+  const line={t:frame.t};
+  for(const group of ['a','e']){
+   let total=0,now=0;
+   for(const p of frame[group]||[]){
+    boundsView.left=Math.min(boundsView.left,p[0]);boundsView.right=Math.max(boundsView.right,p[0]);
+    boundsView.top=Math.min(boundsView.top,p[1]);boundsView.bottom=Math.max(boundsView.bottom,p[1]);
+    now+=p[2];total+=p[3];
+   }
+   line[group]=total>0?Math.max(0,Math.min(1,now/total)):null;
+  }
+  for(const group of ['souls','projectiles'])for(const p of frame[group]||[]){
+   boundsView.left=Math.min(boundsView.left,p[0]);boundsView.right=Math.max(boundsView.right,p[0]);
+   boundsView.top=Math.min(boundsView.top,p[1]);boundsView.bottom=Math.max(boundsView.bottom,p[1]);
+  }
+  health.push(line);
+ }
+ $('seek').max=samples.length-1;
+ $('play').disabled=samples.length<2;
+ current=0;showFrame(0,true);
+}
+function replayMap(){
+ const el=$('replay'),{ctx,w,h}=painter(el),f=samples[current];
+ const x=v=>20+(v-boundsView.left)*(w-40)/(boundsView.right-boundsView.left);
+ const y=v=>29+(v-boundsView.top)*(h-48)/(boundsView.bottom-boundsView.top);
+ const pad=el.clientWidth<420?7:10;
+ ctx.lineWidth=1;ctx.strokeStyle='#284855';
+ for(let i=0;i<=8;i++){ctx.beginPath();ctx.moveTo(w*i/8,0);ctx.lineTo(w*i/8,h);ctx.stroke()}
+ for(let i=0;i<=4;i++){ctx.beginPath();ctx.moveTo(0,h*i/4);ctx.lineTo(w,h*i/4);ctx.stroke()}
+ ctx.strokeStyle='#407b7a';ctx.setLineDash([4,4]);
+ ctx.strokeRect(x(234),y(174),x(394)-x(234),y(244)-y(174));ctx.setLineDash([]);
+ ctx.font='10px system-ui';ctx.textAlign='left';ctx.fillStyle='#9fc9ca';ctx.fillText('PLACEMENT AREA',x(234)+2,y(174)-8);
+ ctx.textAlign='center';
+ markers=[];
+ for(const group of ['e','a']){
+  const ally=group==='a';
+  const data=f[group]||[];
+  data.forEach((p,index)=>{
+   const px=x(p[0]),py=y(p[1]),color=ally?'#62e2c3':'#ffac79';
+   ctx.fillStyle=color;ctx.strokeStyle='#12232f';ctx.lineWidth=1.4;ctx.beginPath();
+   if(ally)ctx.arc(px,py,pad,0,Math.PI*2);
+   else{
+    ctx.moveTo(px,py-pad-1);ctx.lineTo(px+pad+1,py);ctx.lineTo(px,py+pad+1);ctx.lineTo(px-pad-1,py);ctx.closePath();
+   }
+   ctx.fill();ctx.stroke();
+   ctx.font='bold '+(pad===7?9:11)+'px system-ui';ctx.fillStyle='#102534';
+   ctx.fillText(ally?String(p[4]||'+'):String(p[5]??index+1),px,py+.5);
+   const size=pad*2+6;
+   ctx.fillStyle='#465963';ctx.fillRect(px-size/2,py-pad-7,size,4);
+   ctx.fillStyle=color;ctx.fillRect(px-size/2,py-pad-7,size*ratio(p),4);
+   markers.push({x:px,y:py,p,label:markerName(group,p,index)});
+  });
+ }
+ for(const p of f.souls||[]){
+  const px=x(p[0]),py=y(p[1]);
+  ctx.beginPath();ctx.arc(px,py,pad+2,0,2*Math.PI);ctx.strokeStyle='#d7a2ff';ctx.lineWidth=2;ctx.stroke();
+  markers.push({x:px,y:py,p,label:'Soul '+(p[2]??'')+' · Body '+(p[3]??'—'),noHP:true});
+ }
+ for(const p of f.projectiles||[]){
+  const px=x(p[0]),py=y(p[1]);ctx.fillStyle='#ffe290';ctx.beginPath();ctx.arc(px,py,2.5,0,2*Math.PI);ctx.fill();
+  markers.push({x:px,y:py,p,label:'Projectile',noHP:true});
+ }
+ $('trackSummary').textContent='Tick '+fmt(f.tick)+' · Base HP '+fmt(f.baseHP)+' · Purple rings · '+fmt(f.souls?.length)+' souls · Gold dots · '+fmt(f.projectiles?.length)+' projectiles';
+ $('liveA').textContent=(f.a||[]).length+' allies';
+ $('liveE').textContent=(f.e||[]).length+' enemies';
+ $('clock').textContent=elapsed(f.t)+' / '+sec(report.seconds);
+ $('sample').textContent=(current+1)+' / '+samples.length;
+ $('snapText').textContent='Positions and HP at '+elapsed(f.t)+'.';
+ if($('sampleTable').closest('details').open)sampleTable();
+}
+function sampleTable(){
+ const body=table('sampleTable');
+ for(const m of markers){
+  const p=m.p;
+  tableRow(body,[m.label,num(p[0]),num(p[1]),...(m.noHP?['—','—','—']:[compact(p[2]),compact(p[3]),percent(ratio(p))])]);
+ }
+}
+$('sampleTable').closest('details').ontoggle=()=>{if(samples.length)sampleTable()};
+function healthPlot(){
+ const el=$('timeline'),{ctx,w,h}=painter(el),last=Math.max(.001,samples[samples.length-1].t);
+ const x=t=>8+(w-16)*t/last;
+ const y=v=>h-19-(h-28)*v;
+ ctx.strokeStyle='#bdcccf';ctx.beginPath();ctx.moveTo(8,y(.5));ctx.lineTo(w-8,y(.5));ctx.stroke();
+ ctx.font='10px system-ui';ctx.fillStyle='#5a6971';ctx.textAlign='left';ctx.fillText('0 s',8,h-8);
+ ctx.textAlign='right';ctx.fillText(sec(last),w-8,h-8);
+ const skip=Math.max(1,Math.floor(health.length/(w*2)));
+ for(const key of ['a','e']){
+  ctx.strokeStyle=key==='a'?colors.a:colors.b;ctx.lineWidth=2;ctx.setLineDash(key==='a'?[]:[5,3]);ctx.beginPath();
+  let gap=true;
+  for(let i=0;i<health.length;i+=skip){
+   const m=health[i];
+   if(m[key]==null){gap=true;continue}
+   if(gap)ctx.moveTo(x(m.t),y(m[key]));else ctx.lineTo(x(m.t),y(m[key]));
+   gap=false;
+  }
+  ctx.stroke();
+ }
+ ctx.lineWidth=1.5;ctx.setLineDash([]);ctx.strokeStyle='#1b3643';ctx.beginPath();ctx.moveTo(x(samples[current].t),3);ctx.lineTo(x(samples[current].t),h-17);ctx.stroke();
+}
+function showFrame(index,force=false){
+ if(!samples.length)return;
+ const bounded=Math.max(0,Math.min(samples.length-1,index));
+ if(!force&&current===bounded)return;
+ current=bounded;$('seek').value=current;
+ $('back').disabled=current===0;$('next').disabled=current===samples.length-1;
+ $('probe').textContent='Inspect any marker to read its coordinates and HP.';
+ replayMap();healthPlot();
+}
+function pauseReplay(){
+ if(raf)cancelAnimationFrame(raf);
+ raf=0;playing=false;$('play').textContent='Play';
+}
+function seekTo(index){pauseReplay();showFrame(index)}
+function frameAt(t){
+ let lo=0,hi=samples.length;
+ while(lo<hi){const mid=(lo+hi)>>1;if(samples[mid].t<=t)lo=mid+1;else hi=mid}
+ return Math.max(0,lo-1);
+}
+function animate(now){
+ if(!playing||!samples.length)return;
+ const t=baseTime+Math.max(0,now-wall)*Number($('speed').value)/1000;
+ showFrame(frameAt(t));
+ if(current===samples.length-1)pauseReplay();else raf=requestAnimationFrame(animate);
+}
+function play(){
+ if(playing){pauseReplay();return}
+ if(current===samples.length-1)showFrame(0);
+ if(samples.length<2)return;
+ playing=true;wall=performance.now();baseTime=samples[current].t;
+ $('play').textContent='Pause';raf=requestAnimationFrame(animate);
+}
+$('play').onclick=play;
+$('next').onclick=()=>seekTo(current+1);
+$('back').onclick=()=>seekTo(current-1);
+$('restart').onclick=()=>seekTo(0);
+$('seek').oninput=()=>seekTo(+$('seek').value);
+$('speed').onchange=()=>{if(playing){wall=performance.now();baseTime=samples[current].t}};
+$('timeline').onclick=e=>{
+ if(!samples.length)return;
+ const el=$('timeline'),pos=(cursor(e,el)[0]-8)/(el.clientWidth-16);
+ seekTo(frameAt(pos*samples[samples.length-1].t));
+};
+$('replay').onkeydown=e=>{
+ if(e.key===' '){e.preventDefault();play()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seekTo(current+(e.key==='ArrowLeft'?-1:1))}
+};
+function inspect(e){
+ const [x,y]=cursor(e,$('replay'));
+ const match=markers.filter(m=>Math.hypot(x-m.x,y-m.y)<14);
+ if(!match.length){$('probe').textContent='Inspect any marker to read its coordinates and HP.';return}
+ $('probe').textContent=match.map(m=>m.label+' · ('+num(m.p[0])+', '+num(m.p[1])+')'+(m.noHP?'':' · '+hpText(m.p)+' HP')).join(' / ');
+}
+$('replay').onpointermove=inspect;
+$('replay').onpointerdown=e=>{pauseReplay();inspect(e)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseReplay()});
+window.addEventListener('resize',()=>{drawField();if(samples.length)showFrame(current,true)});
+const seatKeys=['damage','taken','healed','kills'];
+const detailKeys=['skillDamage','itemDamage','itemHealing','shieldTaken','aliveTicks','firstDown','lastAlive','downEdges','returnEdges','castingStarts','skillActiveStarts'];
+function resultRows(){
+ const panel=report.scoreboard;
+ const values=new Map(shots().map(u=>[u.seat,{...u,source:'observer'}]));
+ if(panel&&['settlement','live'].includes(panel.source)&&Array.isArray(panel.rows)){
+  for(const row of panel.rows){
+   if(row.kind!=='roster'||!(row.seat>0))continue;
+   const seat=values.get(row.seat)||{seat:row.seat};
+   for(const key of [...seatKeys,...detailKeys.slice(0,4)])seat[key]=row[key];
+   seat.source=panel.source;values.set(row.seat,seat);
+  }
+ }
+ return Array.from(values.values()).sort((a,b)=>a.seat-b.seat);
+}
+const pageSize=500;
+let eventPage=0;
+function showEvents(page){
+ const t=report.telemetry||{},history=t.events||[],events=table('events');
+ const pages=Math.max(1,Math.ceil(history.length/pageSize));
+ eventPage=Math.max(0,Math.min(pages-1,page));
+ const start=eventPage*pageSize,end=Math.min(start+pageSize,history.length);
+ const omitted=t.eventsOmitted||Math.max(0,(t.eventsTotal||0)-history.length);
+ $('eventStatus').textContent=(history.length?'Events '+num(start+1)+'–'+num(end)+' of '+num(history.length)+' recorded. ':'No events recorded. ')+(omitted?num(omitted)+' omitted by recorder. ':'')+'Select a timestamp to seek to the available sample at or before it.';
+ $('pageCount').textContent='Page '+(eventPage+1)+' of '+pages;
+ $('prevPage').disabled=eventPage===0;$('nextPage').disabled=eventPage===pages-1;
+ $('allEvents').disabled=!history.length;$('eventRows').scrollTop=0;
+ for(const row of history.slice(start,end)){
+  const tr=element(events,'tr'),button=element(element(tr,'td'),'button',elapsed(row.t));
+  button.disabled=!samples.length||!Number.isFinite(row.t)||row.t>samples[samples.length-1].t+1e-6;
+  button.onclick=()=>{seekTo(frameAt(row.t));$('playback').scrollIntoView({block:'nearest'})};
+  for(const value of [row.tick,row.seat,row.kind,row.value,row.delta,row.total])element(tr,'td',fmt(value));
+ }
+}
+$('prevPage').onclick=()=>showEvents(eventPage-1);
+$('nextPage').onclick=()=>showEvents(eventPage+1);
+$('allEvents').onclick=()=>{
+ const events=report.telemetry?.events||[];
+ const keys=['t','tick','seat','kind','value','delta','total'];
+ downloadRows('battle-events-'+resultCfg.wave,[keys,...events.map(e=>keys.map(k=>e[k]??''))]);
+};
+function diagnostics(){
+ const seats=resultRows(),board=report.scoreboard;
+ const hasPanel=seats.some(r=>r.source!=='observer'),mixed=hasPanel&&seats.some(r=>r.source==='observer');
+ const labels={settlement:'Settlement panel',live:'Live panel · partial',observer:'Observed counters'};
+ const source=hasPanel?board.source:'observer';
+ const perf=table('performance'),extra=table('extra'),initial=table('initial');
+ for(const row of seats){
+  const name=row.seat+' · '+rosterName(row.seat)+(mixed&&row.source==='observer'?' (observed)':'');
+  tableRow(perf,[name,...seatKeys.map(k=>fmt(row[k]))]);
+  tableRow(extra,[name,...detailKeys.map(k=>fmt(row[k]))]);
+ }
+ $('counterStatus').textContent=seats.length?labels[source]:'Unavailable';
+ const comparisons=Number.isInteger(board?.checked)?' Compared '+num(board.checked)+' fields with the observer. '+num(board.mismatches?.length||0)+' differences reported.':'';
+ $('counterNote').textContent=(hasPanel?'Table and unit CSV use the engine '+(source==='settlement'?'settlement':'live')+' panel. The panel may round values. Report JSON retains unrounded observer counters.'+comparisons:'The engine panel was unavailable. These are the highest observed counter values.')+' Skill and item damage can overlap total damage.'+(report.outcome==='timeout'?' This run ended at the time limit.':'');
+ const starts=startData();
+ for(const r of starts){
+  const label=code(r.skill);
+  const resolved=units.get(r.id)?.skill;
+  const setup=resultCfg.team?.[r.seat-1];
+  const marks=Object.entries(setup?.marks||{}).map(([k,v])=>(catalog.marks[k]||k)+' '+(roman[v]||v)).join(', ');
+  const awakenings=r.awakenings?.join?.(' → ')||setup?.aw?.join?.(' → ')||'—';
+  tableRow(initial,[r.seat+' · '+rosterName(r.seat),fmt(r.level),fmt(r.rank),fmt(r.x),fmt(r.y),fmt(r.maxhp),fmt(r.damageStat),label?(code(resolved)||label.replaceAll('_',' ')):'—',marks||'—',awakenings]);
+ }
+ $('initial').closest('details').hidden=!starts.length;
+ $('extra').closest('details').hidden=!seats.length;
+ showEvents(0);
+ $('csv').disabled=!seats.length;
+}
+function render(saved,source=''){
+ $('empty').hidden=true;$('report').hidden=false;
+ const r=report,c=resultCfg;
+ $('outcome').textContent=({win:'Victory',loss:'Defeat',timeout:'Time cutoff'})[r.outcome]||'Simulation result';
+ $('outcome').className=r.outcome==='win'?'a':r.outcome==='loss'?'b':'';
+ $('runInfo').textContent=(source||(saved?'Saved formation':'Custom squad'))+' · Stage '+c.stage+' · Wave '+(c.wave??'—')+' · Seed '+c.seed+' · '+(c.rng||r.runtime?.rng||'Unknown RNG')+(r.build?' · Build '+r.build:'');
+ $('metrics').replaceChildren();
+ for(const [label,val] of [['Duration',sec(r.seconds)],['Updates',fmt(r.ticks)],['Deaths',r.deaths>=0&&r.deaths!=null?num(r.deaths):'—'],['Seats',c.team?.length||startData().length]]){
+  const tile=element($('metrics'),'div');element(tile,'small',label);element(tile,'b',val);
+ }
+ const forces=Array.isArray(r.forces)?r.forces.join(' / '):String(r.forces||'').replaceAll('|',' / ');
+ $('forces').textContent=forces?'Enemy forces · '+forces:'No enemy forces reported.';
+ const notes=$('notes');notes.replaceChildren();
+ const message=text=>element(notes,'li',text);
+ if(r.traceTruncated)message('The recorder reached its sample limit. Intermediate samples may be missing.');
+ if(r.telemetry?.truncated)message('The observation log was truncated.');
+ if(Array.isArray(r.warnings))for(const text of r.warnings)message(text);
+ if(c.positions?.length)message('Starting positions changed for seats '+c.positions.map(p=>p.seat).join(', ')+'. The save is unchanged.');
+ if(saved)message('This simulation uses a saved starting formation. The editor is unchanged. A saved seat count above eight does not establish eligibility for a live encounter.');
+ if(r.outcome==='timeout')message('The simulation reached the observation limit. Its eventual outcome is unknown.');
+ if(c.stride>1)message('The report samples every '+c.stride+' updates. Brief movements between samples are omitted.');
+ if(!r.trace?.length)message('No position samples were returned.');
+ if((r.telemetry?.eventsOmitted||0)>0)message(num(r.telemetry.eventsOmitted)+' observed events were omitted by the recorder.');
+ if(Array.isArray(r.notes))for(const n of r.notes)message(n);
+ message('The setup isolates one wave. RNG choice, prior progression and omitted state can affect comparison with live play.');
+ prepareReplay();diagnostics();
+}
+$('json').onclick=()=>downloadJSON('battle-stage-'+resultCfg.stage+'-wave-'+resultCfg.wave,{...report,config:resultCfg});
+$('csv').onclick=()=>{
+ const common=['stage','wave','seed','rng','limit','stride'];
+ const keys=['seat','source',...seatKeys,...detailKeys,'firstDamage','firstTaken','firstSkillDamage','firstHeal','firstKill','volleyQueued','quakeCooldownStarts','soulCooldownStarts','meteorCooldownStarts'];
+ const rows=[[...common,'outcome','seconds','id','name',...keys]];
+ for(const r of resultRows())rows.push([...common.map(k=>resultCfg[k]??''),report.outcome,report.seconds,resultCfg.team?.[r.seat-1]?.id||'',rosterName(r.seat),...keys.map(k=>r[k]??'')]);
+ downloadRows('battle-units-'+resultCfg.wave,rows);
+};
+function addSavedSlot(slot){
+ const parent=$('savedRuns'),edit=[];
+ const btn=element(parent,'button','Run saved formation · Stage '+slot.stage+' · Wave '+slot.wave+' · '+slot.seats+' seats');
+ btn.type='button';savedButtons.push(btn);
+ if(Array.isArray(slot.team)&&slot.team.length){
+  const section=element(parent,'details');
+  element(section,'summary','Adjust saved positions · Stage '+slot.stage);
+  element(section,'p','Optional starting positions for this run only. The saved game stays unchanged. X ranges from 234 to 394 and Y from 174 to 244.');
+  const grid=element(section,'div');grid.className='savedGrid';
+  for(const text of ['Seat','X','Y'])element(grid,'small',text);
+  slot.team.forEach((member,i)=>{
+   const seat=i+1,fields={seat,member};
+   element(grid,'small',seat+' · '+(units.get(member.id)?.name||member.id)+' · Lv '+member.level);
+   for(const [key,lo,hi] of [['x',234,394],['y',174,244]]){
+    const input=element(grid,'input');input.type='number';input.step='any';input.min=lo;input.max=hi;
+    input.setAttribute('aria-label','Seat '+seat+' '+key.toUpperCase());input.value=member[key];input.required=true;
+    fields[key]=input;
+   }
+   edit.push(fields);
+  });
+  const reset=element(section,'button','Restore saved positions');
+  reset.type='button';reset.onclick=()=>{for(const p of edit){p.x.value=p.member.x;p.y.value=p.member.y}changed()};
+ }
+ btn.onclick=()=>run(slot,edit);
+}
+async function run(saved=null,edit=[]){
+ if(pending||catalog?.available===false)return;
+ if(saved){
+  for(const k of ['seed','limit','stride','rng'])if(!$(k).reportValidity())return;
+ }else if(!$('editor').reportValidity()||!$('experiment').reportValidity())return;
+ const revisionAtStart=revision;
+ try{
+  alertText();pauseReplay();
+  const {seed,limit,stride,rng}=settings();
+  const cfg=saved?{saved:true,stage:saved.stage,seed,limit,stride,rng}:validate(configuration());
+  if(saved&&edit.length){
+   const positions=[];
+   for(const {seat,member,x,y} of edit){
+    if(Number(x.value)===member.x&&Number(y.value)===member.y&&x.value!==''&&y.value!=='')continue;
+    if(!x.reportValidity()||!y.reportValidity())return;
+    positions.push({seat,x:checkNumber(+x.value,234,394,'X',false),y:checkNumber(+y.value,174,244,'Y',false)});
+   }
+   if(positions.length)cfg.positions=positions;
+  }
+  pending=true;$('run').disabled=true;$('openReport').disabled=true;
+  for(const btn of savedButtons)btn.disabled=true;
+  note('Simulating locally. Long encounters and dense sampling may take a while.');
+  const res=await fetch('/engine/run',{method:'POST',headers:{'X-Ice-Lab':'__NONCE__','Content-Type':'application/json'},body:JSON.stringify(cfg)});
+  const r=await res.json();
+  if(!res.ok||r.error)throw Error(r.error||'Simulation failed.');
+  pauseReplay();resultCfg={...cfg,...(saved?{wave:saved.wave}:{}),...r.config};report=r;
+  render(!!saved);
+  const stale=revision!==revisionAtStart;
+  note(stale?'Settings changed. Results show the submitted run.':'Run complete. Use Play or move the time slider.',stale);
+ }catch(e){note(e.message,true)}
+ finally{pending=false;$('run').disabled=false;$('openReport').disabled=false;for(const btn of savedButtons)btn.disabled=false}
+}
+$('experiment').onsubmit=e=>{e.preventDefault();run()};
+function openResult(r,source){
+ if(!r?.config||!Array.isArray(r.config.team)||!Array.isArray(r.trace)||!['win','loss','timeout'].includes(r.outcome))throw Error('Choose a full single-wave report with config, outcome and trace.');
+ if(r.config.team.length>64||!r.config.team.every(u=>typeof u?.id==='string')||!Number.isFinite(r.seconds)||r.seconds<0)throw Error('Invalid report metadata.');
+ for(const rows of [r.initial,r.telemetry?.events,r.telemetry?.seats,r.scoreboard?.rows]){
+  if(rows!=null&&(!Array.isArray(rows)||!rows.every(v=>v&&typeof v==='object')))throw Error('Invalid report counters.');
+ }
+ let prior=0;
+ for(const f of r.trace){
+  if(!Number.isFinite(f?.t)||f.t<prior)throw Error('Trace times must be ordered.');
+  prior=f.t;
+  for(const key of ['a','e','souls','projectiles']){
+   const cells=f[key]??[];
+   const count=(key==='a'||key==='e')?4:2;
+   if(!Array.isArray(cells)||!cells.every(p=>Array.isArray(p)&&p.length>=count&&p.slice(0,count).every(Number.isFinite)))throw Error('Invalid position sample.');
+  }
+ }
+ pauseReplay();alertText();resultCfg=r.config;report=r;render(!!r.config.saved,source);
+ if(catalog.available!==false)note('Viewing a report. The current editor setup is unchanged.');
+}
+$('openReport').onclick=()=>$('reportFile').click();
+$('reportFile').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';
+ if(!file||pending)return;
+ try{
+  if(file.size>134217728)throw Error('Choose a JSON report smaller than 128 MiB.');
+  const local=JSON.parse(await file.text());
+  openResult(local,'Imported report');
+ }catch(error){alertText('Could not open report. '+error.message)}
+};
+async function showSample(){
+ $('showSample').disabled=true;$('openReport').disabled=true;
+ try{
+  const res=await fetch('/engine/sample',{headers:{'X-Ice-Lab':'__NONCE__'}});
+  if(!res.ok)throw Error('Sample unavailable. Open an exported report to begin.');
+  openResult(await res.json(),'Sample simulation');
+ }catch(error){alertText(error.message)}
+ finally{$('showSample').disabled=false;$('openReport').disabled=false}
+}
+$('showSample').onclick=showSample;
+function replayMode(){
+ for(const k of ['editor','experiment','save','import','jump','pending','empty'])$(k).hidden=true;
+ document.body.classList.toggle('readonly',true);$('layout').classList.toggle('readonly',true);
+ $('readOnlyNote').hidden=false;$('layout').hidden=false;$('showSample').hidden=false;
+ $('introText').textContent='Explore a recorded simulation. Scrub through positions, inspect health and review unit counters.';
+ return showSample();
+}
+async function boot(){
+ $('import').disabled=true;
+ try{
+  const res=await fetch('/engine/catalog',{headers:{'X-Ice-Lab':'__NONCE__'}});
+  if(!res.ok)throw Error('The optional local service is unavailable.');
+  catalog=await res.json();units=new Map(catalog.units.map(u=>[u.id,u]));
+  $('openReport').disabled=false;
+  if(catalog.available===false)return replayMode();
+  markList=Object.keys(catalog.marks).sort((a,b)=>catalog.marks[a].localeCompare(catalog.marks[b]));
+  const ids=Object.keys(catalog.presets);
+  for(const id of ids)option($('presets'),id,catalog.presets[id].name);
+  $('presets').value=ids.includes('baseline')?'baseline':ids[0];
+  teams={a:checkTeam(catalog.presets[$('presets').value].team)};
+  for(const slot of (catalog.saved||[]))addSavedSlot(slot);
+  $('savedBox').hidden=savedButtons.length===0;
+  $('layout').hidden=false;$('pending').hidden=true;$('save').disabled=false;$('import').disabled=false;
+  redraw();note('Ready. Choose a unit or preset and simulate.');
+ }catch(e){$('pending').hidden=false;$('pending').textContent=e.message+' Open /engine through a configured local server.'}
+}
+boot();
+</script>
+</body></html>

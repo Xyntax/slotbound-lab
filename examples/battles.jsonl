@@ -1,0 +1,2 @@
+{"id":"one-wave","model":"engine","detail":"trace","config":{"stage":6,"wave":93,"team":"baseline","seed":53,"rng":"native","stride":6,"limit":120}}
+{"id":"formation","model":"engine","detail":"rows","config":{"stage":1,"wave":93,"seed":51,"limit":120,"team":[{"id":"M40a3","level":245,"marks":{"bash":3,"volley":2},"aw":["M17","M30","M29"],"x":355.2,"y":203.5},{"id":"W10","level":12,"marks":{"meteor":1},"x":380,"y":200}]}}

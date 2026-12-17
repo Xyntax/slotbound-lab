@@ -1,0 +1,1337 @@
+{
+  "build": 27012123,
+  "stage": 6,
+  "level": 1000,
+  "hp": 1,
+  "atk": 1,
+  "stride": 6,
+  "limit": 450,
+  "baseline": [
+    {
+      "id": "A50a3",
+      "marks": [
+        "timeless",
+        "earthquake",
+        "transfer",
+        "shadow_clone",
+        "majesty"
+      ]
+    },
+    {
+      "id": "A50a3",
+      "marks": [
+        "timeless",
+        "earthquake",
+        "transfer",
+        "shadow_clone",
+        "soul_split"
+      ]
+    },
+    {
+      "id": "A50a3",
+      "marks": [
+        "timeless",
+        "earthquake",
+        "transfer",
+        "shadow_clone",
+        "soul_split"
+      ]
+    },
+    {
+      "id": "A50a3",
+      "marks": [
+        "timeless",
+        "earthquake",
+        "transfer",
+        "shadow_clone",
+        "bash"
+      ]
+    },
+    {
+      "id": "A50a3",
+      "marks": [
+        "timeless",
+        "earthquake",
+        "transfer",
+        "shadow_clone",
+        "bash"
+      ]
+    },
+    {
+      "id": "A50a3",
+      "marks": [
+        "timeless",
+        "earthquake",
+        "transfer",
+        "shadow_clone",
+        "bash"
+      ]
+    },
+    {
+      "id": "A50a3",
+      "marks": [
+        "timeless",
+        "earthquake",
+        "transfer",
+        "shadow_clone",
+        "bash"
+      ]
+    },
+    {
+      "id": "A50a3",
+      "marks": [
+        "timeless",
+        "earthquake",
+        "transfer",
+        "shadow_clone",
+        "bash"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "wave": 93,
+      "seed": 53,
+      "lineup": "split",
+      "forces": "venom",
+      "outcome": "win",
+      "ticks": 1534,
+      "seconds": 24.2883,
+      "deaths": 0,
+      "nearFrames": 1493,
+      "soulFrames": 1915,
+      "minDistance": 4.47318,
+      "start": {
+        "t": 0.0,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "firstContact": {
+        "t": 1.045,
+        "enemies": 8,
+        "hpSum": 89993,
+        "maxHpSum": 89993,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakCount": {
+        "t": 1.045,
+        "enemies": 8,
+        "hpSum": 89993,
+        "maxHpSum": 89993,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakSum": {
+        "t": 1.045,
+        "enemies": 8,
+        "hpSum": 89993,
+        "maxHpSum": 89993,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "lastPresent": {
+        "t": 23.18,
+        "enemies": 1,
+        "hpSum": 579.999999999999,
+        "maxHpSum": 7503,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "final": {
+        "t": 24.2883,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "firstMissing": null,
+      "samples": 257,
+      "minSlotsDuringContact": 8
+    },
+    {
+      "wave": 93,
+      "seed": 53,
+      "lineup": "volley2",
+      "forces": "venom",
+      "outcome": "win",
+      "ticks": 1531,
+      "seconds": 24.2408,
+      "deaths": 0,
+      "nearFrames": 1480,
+      "soulFrames": 1905,
+      "minDistance": 4.4401,
+      "start": {
+        "t": 0.0,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "firstContact": {
+        "t": 1.045,
+        "enemies": 8,
+        "hpSum": 89993,
+        "maxHpSum": 89993,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakCount": {
+        "t": 1.045,
+        "enemies": 8,
+        "hpSum": 89993,
+        "maxHpSum": 89993,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakSum": {
+        "t": 1.045,
+        "enemies": 8,
+        "hpSum": 89993,
+        "maxHpSum": 89993,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "lastPresent": {
+        "t": 23.275,
+        "enemies": 1,
+        "hpSum": 1164,
+        "maxHpSum": 1164,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "final": {
+        "t": 24.2408,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "firstMissing": null,
+      "samples": 257,
+      "minSlotsDuringContact": 8
+    },
+    {
+      "wave": 995,
+      "seed": 53,
+      "lineup": "split",
+      "forces": "sand|deep",
+      "outcome": "loss",
+      "ticks": 7118,
+      "seconds": 112.7017,
+      "deaths": 13,
+      "nearFrames": 4874,
+      "soulFrames": 11607,
+      "minDistance": 34.05261,
+      "start": {
+        "t": 0.0,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "firstContact": {
+        "t": 2.47,
+        "enemies": 7,
+        "hpSum": 1.0199575199890924e+19,
+        "maxHpSum": 1.0199575199890924e+19,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "peakCount": {
+        "t": 2.47,
+        "enemies": 7,
+        "hpSum": 1.0199575199890924e+19,
+        "maxHpSum": 1.0199575199890924e+19,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "peakSum": {
+        "t": 91.485,
+        "enemies": 7,
+        "hpSum": 1.854468218160609e+19,
+        "maxHpSum": 1.854468218161988e+19,
+        "slotsAlive": 4,
+        "allyEntities": 4
+      },
+      "lastPresent": {
+        "t": 112.67,
+        "enemies": 7,
+        "hpSum": 1.8544682181589e+19,
+        "maxHpSum": 1.854468218161988e+19,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "final": {
+        "t": 112.7017,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "firstMissing": {
+        "t": 53.675,
+        "enemies": 7,
+        "hpSum": 1.0199575199889396e+19,
+        "maxHpSum": 1.0199575199890924e+19,
+        "slotsAlive": 7,
+        "allyEntities": 15
+      },
+      "samples": 1188,
+      "minSlotsDuringContact": 0
+    },
+    {
+      "wave": 995,
+      "seed": 53,
+      "lineup": "volley2",
+      "forces": "sand|deep",
+      "outcome": "loss",
+      "ticks": 7577,
+      "seconds": 119.9692,
+      "deaths": 18,
+      "nearFrames": 4740,
+      "soulFrames": 11473,
+      "minDistance": 34.16106,
+      "start": {
+        "t": 0.0,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "firstContact": {
+        "t": 2.47,
+        "enemies": 7,
+        "hpSum": 1.0199575199890924e+19,
+        "maxHpSum": 1.0199575199890924e+19,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "peakCount": {
+        "t": 2.47,
+        "enemies": 7,
+        "hpSum": 1.0199575199890924e+19,
+        "maxHpSum": 1.0199575199890924e+19,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "peakSum": {
+        "t": 100.13,
+        "enemies": 7,
+        "hpSum": 1.8544682181587804e+19,
+        "maxHpSum": 1.854468218161988e+19,
+        "slotsAlive": 4,
+        "allyEntities": 7
+      },
+      "lastPresent": {
+        "t": 119.89,
+        "enemies": 7,
+        "hpSum": 1.8544682181570015e+19,
+        "maxHpSum": 1.854468218161988e+19,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "final": {
+        "t": 119.9692,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "firstMissing": {
+        "t": 59.28,
+        "enemies": 7,
+        "hpSum": 1.0199575199889031e+19,
+        "maxHpSum": 1.0199575199890924e+19,
+        "slotsAlive": 7,
+        "allyEntities": 15
+      },
+      "samples": 1264,
+      "minSlotsDuringContact": 0
+    },
+    {
+      "wave": 999,
+      "seed": 53,
+      "lineup": "split",
+      "forces": "sand|deep",
+      "outcome": "timeout",
+      "ticks": 28422,
+      "seconds": 450.015,
+      "deaths": null,
+      "nearFrames": 2676,
+      "soulFrames": 30225,
+      "minDistance": 18.17729,
+      "start": {
+        "t": 0.0,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "firstContact": {
+        "t": 1.045,
+        "enemies": 10,
+        "hpSum": 1.788165006779173e+19,
+        "maxHpSum": 1.788165006779173e+19,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakCount": {
+        "t": 1.045,
+        "enemies": 10,
+        "hpSum": 1.788165006779173e+19,
+        "maxHpSum": 1.788165006779173e+19,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakSum": {
+        "t": 1.045,
+        "enemies": 10,
+        "hpSum": 1.788165006779173e+19,
+        "maxHpSum": 1.788165006779173e+19,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "lastPresent": {
+        "t": 450.015,
+        "enemies": 1,
+        "hpSum": 2.81390858904275e+17,
+        "maxHpSum": 8.82821119983164e+17,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "final": {
+        "t": 450.015,
+        "enemies": 1,
+        "hpSum": 2.81390858904275e+17,
+        "maxHpSum": 8.82821119983164e+17,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "firstMissing": null,
+      "samples": 4739,
+      "minSlotsDuringContact": 8
+    },
+    {
+      "wave": 999,
+      "seed": 53,
+      "lineup": "volley2",
+      "forces": "sand|deep",
+      "outcome": "win",
+      "ticks": 21819,
+      "seconds": 345.4675,
+      "deaths": 0,
+      "nearFrames": 3550,
+      "soulFrames": 23953,
+      "minDistance": 18.57912,
+      "start": {
+        "t": 0.0,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "firstContact": {
+        "t": 1.045,
+        "enemies": 10,
+        "hpSum": 1.788165006779173e+19,
+        "maxHpSum": 1.788165006779173e+19,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakCount": {
+        "t": 1.045,
+        "enemies": 10,
+        "hpSum": 1.788165006779173e+19,
+        "maxHpSum": 1.788165006779173e+19,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakSum": {
+        "t": 1.045,
+        "enemies": 10,
+        "hpSum": 1.788165006779173e+19,
+        "maxHpSum": 1.788165006779173e+19,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "lastPresent": {
+        "t": 344.47,
+        "enemies": 1,
+        "hpSum": 2.83275277582289e+17,
+        "maxHpSum": 8.82821119983164e+17,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "final": {
+        "t": 345.4675,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "firstMissing": null,
+      "samples": 3638,
+      "minSlotsDuringContact": 8
+    },
+    {
+      "wave": 1001,
+      "seed": 53,
+      "lineup": "split",
+      "forces": "deep|venom",
+      "outcome": "timeout",
+      "ticks": 12607,
+      "seconds": 450.0467,
+      "deaths": null,
+      "nearFrames": 0,
+      "soulFrames": 7105,
+      "minDistance": 37.62081,
+      "start": {
+        "t": 0.0,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "firstContact": {
+        "t": 1.045,
+        "enemies": 7,
+        "hpSum": 8.410678277668588e+18,
+        "maxHpSum": 8.410678277668588e+18,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakCount": {
+        "t": 1.045,
+        "enemies": 7,
+        "hpSum": 8.410678277668588e+18,
+        "maxHpSum": 8.410678277668588e+18,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakSum": {
+        "t": 100.13,
+        "enemies": 7,
+        "hpSum": 1.52921423229981e+19,
+        "maxHpSum": 1.5292142323033805e+19,
+        "slotsAlive": 2,
+        "allyEntities": 4
+      },
+      "lastPresent": {
+        "t": 450.0467,
+        "enemies": 1,
+        "hpSum": 4.71847308606833e+16,
+        "maxHpSum": 4.7184730870511e+16,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "final": {
+        "t": 450.0467,
+        "enemies": 1,
+        "hpSum": 4.71847308606833e+16,
+        "maxHpSum": 4.7184730870511e+16,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "firstMissing": {
+        "t": 49.685,
+        "enemies": 7,
+        "hpSum": 8.410678277667043e+18,
+        "maxHpSum": 8.410678277668588e+18,
+        "slotsAlive": 7,
+        "allyEntities": 15
+      },
+      "samples": 2103,
+      "minSlotsDuringContact": 0
+    },
+    {
+      "wave": 1001,
+      "seed": 53,
+      "lineup": "volley2",
+      "forces": "deep|venom",
+      "outcome": "loss",
+      "ticks": 12004,
+      "seconds": 431.5217,
+      "deaths": 18,
+      "nearFrames": 0,
+      "soulFrames": 6707,
+      "minDistance": 37.62081,
+      "start": {
+        "t": 0.0,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "firstContact": {
+        "t": 1.045,
+        "enemies": 7,
+        "hpSum": 8.410678277668588e+18,
+        "maxHpSum": 8.410678277668588e+18,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakCount": {
+        "t": 1.045,
+        "enemies": 7,
+        "hpSum": 8.410678277668588e+18,
+        "maxHpSum": 8.410678277668588e+18,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakSum": {
+        "t": 91.58,
+        "enemies": 7,
+        "hpSum": 1.5292142323015713e+19,
+        "maxHpSum": 1.5292142323033805e+19,
+        "slotsAlive": 6,
+        "allyEntities": 8
+      },
+      "lastPresent": {
+        "t": 430.9833,
+        "enemies": 1,
+        "hpSum": 4.71847308631298e+16,
+        "maxHpSum": 4.7184730870511e+16,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "final": {
+        "t": 431.5217,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "firstMissing": {
+        "t": 55.195,
+        "enemies": 7,
+        "hpSum": 8.410678277666841e+18,
+        "maxHpSum": 8.410678277668588e+18,
+        "slotsAlive": 7,
+        "allyEntities": 15
+      },
+      "samples": 2002,
+      "minSlotsDuringContact": 0
+    },
+    {
+      "wave": 995,
+      "seed": 54,
+      "lineup": "split",
+      "forces": "sand|deep",
+      "outcome": "loss",
+      "ticks": 5585,
+      "seconds": 88.4292,
+      "deaths": 17,
+      "nearFrames": 0,
+      "soulFrames": 6712,
+      "minDistance": 37.60783,
+      "start": {
+        "t": 0.0,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "firstContact": {
+        "t": 2.47,
+        "enemies": 7,
+        "hpSum": 1.0190728313604264e+19,
+        "maxHpSum": 1.0190728313604264e+19,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "peakCount": {
+        "t": 2.47,
+        "enemies": 7,
+        "hpSum": 1.0190728313604264e+19,
+        "maxHpSum": 1.0190728313604264e+19,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "peakSum": {
+        "t": 80.085,
+        "enemies": 7,
+        "hpSum": 1.852859693382073e+19,
+        "maxHpSum": 1.852859693382595e+19,
+        "slotsAlive": 2,
+        "allyEntities": 3
+      },
+      "lastPresent": {
+        "t": 88.35,
+        "enemies": 7,
+        "hpSum": 1.8528596933820117e+19,
+        "maxHpSum": 1.852859693382595e+19,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "final": {
+        "t": 88.4292,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "firstMissing": {
+        "t": 18.81,
+        "enemies": 7,
+        "hpSum": 1.0190728313603865e+19,
+        "maxHpSum": 1.0190728313604264e+19,
+        "slotsAlive": 7,
+        "allyEntities": 15
+      },
+      "samples": 932,
+      "minSlotsDuringContact": 0,
+      "firstNoAllies": {
+        "t": 85.975,
+        "enemies": 7,
+        "hpSum": 1.8528596933820117e+19,
+        "maxHpSum": 1.852859693382595e+19,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "lastWithAllies": {
+        "t": 85.88,
+        "enemies": 7,
+        "hpSum": 1.852859693382012e+19,
+        "maxHpSum": 1.852859693382595e+19,
+        "slotsAlive": 0,
+        "allyEntities": 1
+      },
+      "largestStep": 0.09500000000001307
+    },
+    {
+      "wave": 995,
+      "seed": 54,
+      "lineup": "volley2",
+      "forces": "sand|deep",
+      "outcome": "loss",
+      "ticks": 6993,
+      "seconds": 110.7225,
+      "deaths": 16,
+      "nearFrames": 0,
+      "soulFrames": 8814,
+      "minDistance": 37.60783,
+      "start": {
+        "t": 0.0,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "firstContact": {
+        "t": 2.47,
+        "enemies": 7,
+        "hpSum": 1.0190728313604264e+19,
+        "maxHpSum": 1.0190728313604264e+19,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "peakCount": {
+        "t": 2.47,
+        "enemies": 7,
+        "hpSum": 1.0190728313604264e+19,
+        "maxHpSum": 1.0190728313604264e+19,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "peakSum": {
+        "t": 99.56,
+        "enemies": 7,
+        "hpSum": 1.8528596933802877e+19,
+        "maxHpSum": 1.852859693382595e+19,
+        "slotsAlive": 1,
+        "allyEntities": 5
+      },
+      "lastPresent": {
+        "t": 110.675,
+        "enemies": 7,
+        "hpSum": 1.8528596933800337e+19,
+        "maxHpSum": 1.852859693382595e+19,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "final": {
+        "t": 110.7225,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "firstMissing": {
+        "t": 51.205,
+        "enemies": 7,
+        "hpSum": 1.0190728313602824e+19,
+        "maxHpSum": 1.0190728313604264e+19,
+        "slotsAlive": 7,
+        "allyEntities": 7
+      },
+      "samples": 1167,
+      "minSlotsDuringContact": 0,
+      "firstNoAllies": {
+        "t": 107.92,
+        "enemies": 7,
+        "hpSum": 1.852859693380044e+19,
+        "maxHpSum": 1.852859693382595e+19,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "lastWithAllies": {
+        "t": 107.825,
+        "enemies": 7,
+        "hpSum": 1.852859693380217e+19,
+        "maxHpSum": 1.852859693382595e+19,
+        "slotsAlive": 1,
+        "allyEntities": 1
+      },
+      "largestStep": 0.09500000000001307
+    },
+    {
+      "wave": 999,
+      "seed": 54,
+      "lineup": "split",
+      "forces": "sand|deep",
+      "outcome": "loss",
+      "ticks": 11716,
+      "seconds": 432.6142,
+      "deaths": 12,
+      "nearFrames": 0,
+      "soulFrames": 11953,
+      "minDistance": 40.0,
+      "start": {
+        "t": 0.0,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "firstContact": {
+        "t": 1.045,
+        "enemies": 13,
+        "hpSum": 1.2862436196603173e+19,
+        "maxHpSum": 1.2862436196603173e+19,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakCount": {
+        "t": 1.045,
+        "enemies": 13,
+        "hpSum": 1.2862436196603173e+19,
+        "maxHpSum": 1.2862436196603173e+19,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakSum": {
+        "t": 90.63,
+        "enemies": 13,
+        "hpSum": 2.338624763016863e+19,
+        "maxHpSum": 2.338624763018761e+19,
+        "slotsAlive": 2,
+        "allyEntities": 3
+      },
+      "lastPresent": {
+        "t": 432.4083,
+        "enemies": 1,
+        "hpSum": 4.07651887969227e+16,
+        "maxHpSum": 4.07651888015314e+16,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "final": {
+        "t": 432.6142,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "firstMissing": {
+        "t": 49.875,
+        "enemies": 13,
+        "hpSum": 1.2862436196601467e+19,
+        "maxHpSum": 1.2862436196603173e+19,
+        "slotsAlive": 7,
+        "allyEntities": 15
+      },
+      "samples": 1954,
+      "minSlotsDuringContact": 0,
+      "firstNoAllies": {
+        "t": 101.745,
+        "enemies": 13,
+        "hpSum": 2.338624763016379e+19,
+        "maxHpSum": 2.338624763018761e+19,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "lastWithAllies": {
+        "t": 101.65,
+        "enemies": 13,
+        "hpSum": 2.338624763016379e+19,
+        "maxHpSum": 2.338624763018761e+19,
+        "slotsAlive": 0,
+        "allyEntities": 1
+      },
+      "largestStep": 0.3800000000000523
+    },
+    {
+      "wave": 999,
+      "seed": 54,
+      "lineup": "volley2",
+      "forces": "sand|deep",
+      "outcome": "timeout",
+      "ticks": 12570,
+      "seconds": 450.0308,
+      "deaths": null,
+      "nearFrames": 0,
+      "soulFrames": 8132,
+      "minDistance": 40.0,
+      "start": {
+        "t": 0.0,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "firstContact": {
+        "t": 1.045,
+        "enemies": 13,
+        "hpSum": 1.2862436196603173e+19,
+        "maxHpSum": 1.2862436196603173e+19,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakCount": {
+        "t": 1.045,
+        "enemies": 13,
+        "hpSum": 1.2862436196603173e+19,
+        "maxHpSum": 1.2862436196603173e+19,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakSum": {
+        "t": 89.965,
+        "enemies": 13,
+        "hpSum": 2.3386247630169944e+19,
+        "maxHpSum": 2.338624763018761e+19,
+        "slotsAlive": 6,
+        "allyEntities": 13
+      },
+      "lastPresent": {
+        "t": 450.0308,
+        "enemies": 2,
+        "hpSum": 8.15303775782604e+16,
+        "maxHpSum": 8.15303776030628e+16,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "final": {
+        "t": 450.0308,
+        "enemies": 2,
+        "hpSum": 8.15303775782604e+16,
+        "maxHpSum": 8.15303776030628e+16,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "firstMissing": {
+        "t": 47.975,
+        "enemies": 13,
+        "hpSum": 1.286243619660167e+19,
+        "maxHpSum": 1.2862436196603173e+19,
+        "slotsAlive": 7,
+        "allyEntities": 15
+      },
+      "samples": 2097,
+      "minSlotsDuringContact": 0,
+      "firstNoAllies": {
+        "t": 111.625,
+        "enemies": 13,
+        "hpSum": 2.3386247630130627e+19,
+        "maxHpSum": 2.338624763018761e+19,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "lastWithAllies": {
+        "t": 113.145,
+        "enemies": 13,
+        "hpSum": 2.3386247630130627e+19,
+        "maxHpSum": 2.338624763018761e+19,
+        "slotsAlive": 0,
+        "allyEntities": 1
+      },
+      "largestStep": 0.3800000000000523
+    },
+    {
+      "wave": 995,
+      "seed": 55,
+      "lineup": "split",
+      "forces": "sand|deep",
+      "outcome": "loss",
+      "ticks": 4770,
+      "seconds": 75.525,
+      "deaths": 14,
+      "nearFrames": 0,
+      "soulFrames": 4480,
+      "minDistance": 40.0,
+      "start": {
+        "t": 0.0,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "firstContact": {
+        "t": 2.47,
+        "enemies": 6,
+        "hpSum": 1.0491964791665056e+19,
+        "maxHpSum": 1.0491964791665056e+19,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "peakCount": {
+        "t": 2.47,
+        "enemies": 6,
+        "hpSum": 1.0491964791665056e+19,
+        "maxHpSum": 1.0491964791665056e+19,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "peakSum": {
+        "t": 20.045,
+        "enemies": 6,
+        "hpSum": 1.907629962120844e+19,
+        "maxHpSum": 1.9076299621209194e+19,
+        "slotsAlive": 6,
+        "allyEntities": 6
+      },
+      "lastPresent": {
+        "t": 75.43,
+        "enemies": 6,
+        "hpSum": 1.9076299621207294e+19,
+        "maxHpSum": 1.9076299621209194e+19,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "final": {
+        "t": 75.525,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "firstMissing": {
+        "t": 18.62,
+        "enemies": 6,
+        "hpSum": 1.0491964791664673e+19,
+        "maxHpSum": 1.0491964791665056e+19,
+        "slotsAlive": 7,
+        "allyEntities": 15
+      },
+      "samples": 796,
+      "minSlotsDuringContact": 0,
+      "firstNoAllies": {
+        "t": 70.11,
+        "enemies": 6,
+        "hpSum": 1.9076299621207294e+19,
+        "maxHpSum": 1.9076299621209194e+19,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "lastWithAllies": {
+        "t": 70.015,
+        "enemies": 6,
+        "hpSum": 1.9076299621207294e+19,
+        "maxHpSum": 1.9076299621209194e+19,
+        "slotsAlive": 0,
+        "allyEntities": 1
+      },
+      "largestStep": 0.09500000000001307
+    },
+    {
+      "wave": 995,
+      "seed": 55,
+      "lineup": "volley2",
+      "forces": "sand|deep",
+      "outcome": "loss",
+      "ticks": 5503,
+      "seconds": 87.1308,
+      "deaths": 16,
+      "nearFrames": 0,
+      "soulFrames": 4607,
+      "minDistance": 40.0,
+      "start": {
+        "t": 0.0,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "firstContact": {
+        "t": 2.47,
+        "enemies": 6,
+        "hpSum": 1.0491964791665056e+19,
+        "maxHpSum": 1.0491964791665056e+19,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "peakCount": {
+        "t": 2.47,
+        "enemies": 6,
+        "hpSum": 1.0491964791665056e+19,
+        "maxHpSum": 1.0491964791665056e+19,
+        "slotsAlive": 8,
+        "allyEntities": 16
+      },
+      "peakSum": {
+        "t": 51.68,
+        "enemies": 6,
+        "hpSum": 1.9076299621206823e+19,
+        "maxHpSum": 1.9076299621209194e+19,
+        "slotsAlive": 5,
+        "allyEntities": 5
+      },
+      "lastPresent": {
+        "t": 87.115,
+        "enemies": 6,
+        "hpSum": 1.9076299621205684e+19,
+        "maxHpSum": 1.9076299621209194e+19,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "final": {
+        "t": 87.1308,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "firstMissing": {
+        "t": 18.525,
+        "enemies": 6,
+        "hpSum": 1.049196479166467e+19,
+        "maxHpSum": 1.0491964791665056e+19,
+        "slotsAlive": 7,
+        "allyEntities": 15
+      },
+      "samples": 919,
+      "minSlotsDuringContact": 0,
+      "firstNoAllies": {
+        "t": 79.515,
+        "enemies": 6,
+        "hpSum": 1.0491964791663172e+19,
+        "maxHpSum": 1.0491964791665056e+19,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "lastWithAllies": {
+        "t": 79.42,
+        "enemies": 6,
+        "hpSum": 1.0491964791663172e+19,
+        "maxHpSum": 1.0491964791665056e+19,
+        "slotsAlive": 0,
+        "allyEntities": 1
+      },
+      "largestStep": 0.09500000000001307
+    },
+    {
+      "wave": 999,
+      "seed": 55,
+      "lineup": "split",
+      "forces": "sand|deep",
+      "outcome": "loss",
+      "ticks": 10075,
+      "seconds": 360.0342,
+      "deaths": 16,
+      "nearFrames": 0,
+      "soulFrames": 5674,
+      "minDistance": 38.07401,
+      "start": {
+        "t": 0.0,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "firstContact": {
+        "t": 1.045,
+        "enemies": 7,
+        "hpSum": 1.0299324950706895e+19,
+        "maxHpSum": 1.0299324950706895e+19,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakCount": {
+        "t": 1.045,
+        "enemies": 7,
+        "hpSum": 1.0299324950706895e+19,
+        "maxHpSum": 1.0299324950706895e+19,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakSum": {
+        "t": 90.155,
+        "enemies": 7,
+        "hpSum": 1.8726045364915085e+19,
+        "maxHpSum": 1.8726045364921627e+19,
+        "slotsAlive": 1,
+        "allyEntities": 1
+      },
+      "lastPresent": {
+        "t": 359.7808,
+        "enemies": 1,
+        "hpSum": 4.0765188798799e+16,
+        "maxHpSum": 4.07651888015314e+16,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "final": {
+        "t": 360.0342,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "firstMissing": {
+        "t": 17.195,
+        "enemies": 7,
+        "hpSum": 1.029932495070638e+19,
+        "maxHpSum": 1.0299324950706895e+19,
+        "slotsAlive": 7,
+        "allyEntities": 15
+      },
+      "samples": 1681,
+      "minSlotsDuringContact": 0,
+      "firstNoAllies": {
+        "t": 91.39,
+        "enemies": 7,
+        "hpSum": 1.8726045364914328e+19,
+        "maxHpSum": 1.8726045364921627e+19,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "lastWithAllies": {
+        "t": 91.295,
+        "enemies": 7,
+        "hpSum": 1.8726045364914328e+19,
+        "maxHpSum": 1.8726045364921627e+19,
+        "slotsAlive": 1,
+        "allyEntities": 1
+      },
+      "largestStep": 0.3800000000000523
+    },
+    {
+      "wave": 999,
+      "seed": 55,
+      "lineup": "volley2",
+      "forces": "sand|deep",
+      "outcome": "loss",
+      "ticks": 9818,
+      "seconds": 340.955,
+      "deaths": 15,
+      "nearFrames": 0,
+      "soulFrames": 5674,
+      "minDistance": 38.46923,
+      "start": {
+        "t": 0.0,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "firstContact": {
+        "t": 1.045,
+        "enemies": 7,
+        "hpSum": 1.0299324950706895e+19,
+        "maxHpSum": 1.0299324950706895e+19,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakCount": {
+        "t": 1.045,
+        "enemies": 7,
+        "hpSum": 1.0299324950706895e+19,
+        "maxHpSum": 1.0299324950706895e+19,
+        "slotsAlive": 8,
+        "allyEntities": 8
+      },
+      "peakSum": {
+        "t": 60.135,
+        "enemies": 7,
+        "hpSum": 1.8726045364918063e+19,
+        "maxHpSum": 1.8726045364921627e+19,
+        "slotsAlive": 6,
+        "allyEntities": 7
+      },
+      "lastPresent": {
+        "t": 340.6383,
+        "enemies": 1,
+        "hpSum": 4.07651887992599e+16,
+        "maxHpSum": 4.07651888015314e+16,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "final": {
+        "t": 340.955,
+        "enemies": 0,
+        "hpSum": 0,
+        "maxHpSum": 0,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "firstMissing": {
+        "t": 17.005,
+        "enemies": 7,
+        "hpSum": 1.0299324950706352e+19,
+        "maxHpSum": 1.0299324950706895e+19,
+        "slotsAlive": 7,
+        "allyEntities": 15
+      },
+      "samples": 1638,
+      "minSlotsDuringContact": 0,
+      "firstNoAllies": {
+        "t": 89.205,
+        "enemies": 7,
+        "hpSum": 1.8726045364916576e+19,
+        "maxHpSum": 1.8726045364921627e+19,
+        "slotsAlive": 0,
+        "allyEntities": 0
+      },
+      "lastWithAllies": {
+        "t": 89.11,
+        "enemies": 7,
+        "hpSum": 1.8726045364916576e+19,
+        "maxHpSum": 1.8726045364921627e+19,
+        "slotsAlive": 0,
+        "allyEntities": 1
+      },
+      "largestStep": 0.3800000000000523
+    }
+  ]
+}

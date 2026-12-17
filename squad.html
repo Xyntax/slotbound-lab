@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>IceEnv · Squad lab</title>
+<link rel="icon" href="data:,">
+<style nonce="__NONCE__">
+:root{--ink:#172d38;--muted:#536a76;--paper:#f1f5f5;--rule:#d9e3e4;--a:#00786b;--b:#b84c1d;--tint:#e8f6f2;--focus:var(--a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+body.editB{--focus:var(--b);--tint:#fff1e9}
+header{background:#132733;color:#fff}
+main,nav{max-width:1460px;margin:auto;padding:0 clamp(14px,2.8vw,42px)}
+nav,.row,.line,.actions,.tabs,.legend{display:flex;align-items:center;gap:10px}
+nav{height:60px}
+nav svg{color:#81e0ce;flex:none}
+nav strong{font-size:19px;letter-spacing:-.5px;margin-right:12px}
+nav a{color:#cadae1;text-decoration:none;padding:18px 10px;font-weight:500;border-bottom:3px solid transparent}
+nav a[aria-current],nav a:hover{color:#fff;border-color:#80dbbe}
+nav small{margin-left:auto;color:#a2dbcc;letter-spacing:1px}
+main{padding-top:24px;padding-bottom:42px}
+.line{justify-content:space-between;flex-wrap:wrap}
+.actions{gap:7px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,2.4vw,34px);letter-spacing:-1px;line-height:1.18}
+h2{font-size:17px;letter-spacing:-.35px}
+h3{font-size:13px}
+p,small{color:var(--muted)}
+p{font-size:13px}
+small,.micro{font-size:12px}
+.intro p{margin-top:5px}
+button,input,select,.jump{background:#fff;color:inherit;font:inherit;font-size:14px;border:1px solid #c7d4d6;border-radius:7px;padding:7px 9px;min-width:0}
+button,.jump{font-weight:600;font-size:13px;cursor:pointer;text-decoration:none}
+select{cursor:pointer}
+button:hover,select:hover,.jump:hover{color:var(--a);border-color:var(--a)}
+button:disabled,select:disabled,input:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #259eac;outline-offset:2px}
+input:invalid{border-color:#c64925}
+label{font-size:12.5px;display:block;min-width:0}
+label input,label select{display:block;width:100%;margin-top:4px;height:36px}
+input[type=search]{width:100%}
+#layout{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:18px;margin-top:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--rule);border-radius:13px;box-shadow:0 1px 3px #0f3b4605;min-width:0}
+.panel>section,.panel>details,.section{padding:16px 19px}
+.panel>section+section,.panel>details{border-top:1px solid var(--rule)}
+section,aside,form{min-width:0}
+aside{display:grid;gap:14px}
+.tabs{gap:3px;background:var(--paper);border-radius:8px;padding:3px}
+.tabs button{border:1px solid transparent;background:none;font-size:12px;padding:5px 10px;color:var(--muted)}
+.tabs button[aria-pressed=true]{background:#fff;border-color:var(--rule);color:var(--ink);box-shadow:0 1px 3px #142a3320}
+#sideA[aria-pressed=true],.a{color:var(--a)}
+#sideB[aria-pressed=true],.b{color:var(--b)}
+#presets{flex:1}
+#loadRow{margin-top:12px}
+#roster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+#roster button{padding:8px;text-align:left;line-height:1.4;min-height:72px;border-color:var(--rule)}
+#roster button[aria-pressed=true]{color:var(--focus);border-color:var(--focus);background:var(--tint);box-shadow:inset 0 0 0 1px var(--focus)}
+#roster button:hover{border-color:var(--focus)}
+#roster b,#roster small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#roster b{font-size:13px}
+#roster small{font-weight:400;font-size:11px;margin-top:3px}
+#roster .add{border-style:dashed;text-align:center;color:var(--a)}
+#roster .vacant{background:#f7f9f9;border-radius:7px;border:1px dashed #dce4e6}
+#unitTitle{color:var(--focus)}
+#filters,.mark,.grid2,.grid4,.formation{display:grid;gap:9px;align-items:end}
+#filters{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) 86px;margin:13px 0}
+.grid2{grid-template-columns:1fr 1fr}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}
+.grid4>label{overflow-wrap:anywhere}
+#base{background:#f3f7f7;padding:9px 12px;border-radius:7px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#base span{display:block;font-size:11px;color:var(--muted)}
+#base b{font-size:15px}
+#ability{margin:8px 0 12px}
+#marks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}
+.mark{grid-template-columns:minmax(0,1fr) 56px;gap:5px}
+.mark select{font-size:13px;height:34px;padding:4px 5px}
+#limitations,.warn{color:#984015}
+.formation{grid-template-columns:minmax(0,1fr) 125px;align-items:center;margin-top:10px}
+canvas{display:block;width:100%}
+#field{background:#eff6f5;border-radius:8px;height:155px;touch-action:none;cursor:crosshair;border:1px solid #d0dfdf}
+#plot{height:208px;cursor:crosshair;margin:7px 0 2px}
+#coord{display:grid;gap:8px}
+#state{font-size:12px;min-height:18px;margin-top:7px}
+.primary{background:#00786b;border-color:#00786b;color:#fff;width:100%;padding:10px;margin-top:14px}
+.primary:hover{background:#00665c;color:#fff}
+#scenario{font-weight:600}
+#conditions p{margin:9px 0 0;font-size:12px}
+#alert{padding:9px 12px;color:#834014;background:#fff4dd;border-radius:7px;font-size:13px;margin-top:12px}
+[hidden]{display:none!important}
+#report{min-width:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:right;white-space:nowrap;padding:6px 7px}
+th{font-size:12px;color:var(--muted)}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+tr+tr,thead+tbody{border-top:1px solid #e6edee}
+#metrics{margin:5px 0 10px}
+#metrics td:not(:first-child){font-weight:600}
+#metrics td:nth-child(2){color:var(--a)}
+#metrics td:nth-child(3){color:var(--b)}
+#paired{background:#eff5f4;padding:8px 10px;border-radius:6px;color:var(--ink)}
+#subtitle{display:block;margin-top:3px}
+.legend{gap:15px;margin-top:8px;font-size:12px}
+.legend span:before{display:inline-block;width:19px;border-top:3px solid;vertical-align:middle;content:"";margin-right:5px}
+.legend .b:before{border-top-style:dashed}
+summary{cursor:pointer;font-weight:600;font-size:13px}
+details p,details table{margin-top:9px}
+ul{margin:6px 0 0;padding-left:19px;color:var(--muted);font-size:13px}
+#notes{max-height:180px;overflow:auto}
+.diagLine{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:5px;align-items:center}
+.diagLine span:nth-child(n+2){text-align:right}
+.diagLine span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.diagHead{font-size:12px;color:var(--muted);margin:10px 0 3px}
+#seats>details{border-top:1px solid var(--rule)}
+#seats>details>summary{padding:8px 0}
+#seats>details>summary:hover{color:var(--a)}
+#seats>details>summary span:first-child:before{content:"＋ ";font-size:12px}
+#seats>details[open]>summary span:first-child:before{content:"− "}
+#seats>details[open]{padding-bottom:10px}
+#seats>details p{font-size:12px;margin:2px 0 6px}
+#seats table{margin:0;background:#f5f8f8}
+#seats th,#seats td{font-size:12px;padding:5px 8px}
+.eventFilters{display:grid;grid-template-columns:1fr 1.4fr 2fr;gap:6px;margin:12px 0}
+.eventFilters select{font-size:13px;padding:5px}
+#events{font-size:12px;min-width:100%;margin-top:0}
+#events th{position:sticky;top:0;background:#f2f6f6}
+#events :is(th,td){padding:5px}
+#events :is(th,td):nth-child(3){text-align:left}
+#eventWrap{max-height:310px;border:1px solid var(--rule);border-radius:6px}
+#eventPage{margin-top:8px}
+#eventCount{font-size:12px}
+#report>details>summary .micro{font-weight:400;color:var(--muted);margin-left:6px}
+#fieldHint,#probe{font-size:12px}
+footer{color:var(--muted);font-size:12px;margin-top:16px}
+.jump{display:none}
+@media(min-width:1480px){#field{height:180px}#plot{height:236px}}
+@media(max-width:1120px){.panel>section,.panel>details,.section{padding:14px}#layout{gap:12px}.grid4{gap:6px}#marks{grid-template-columns:1fr}.mark{grid-template-columns:1fr 80px}.formation{grid-template-columns:1fr 90px}#filters{grid-template-columns:minmax(0,1fr) 80px}#filters label:first-child{grid-column:1/-1}.actions button{font-size:12px}.grid4 input{padding-left:5px;padding-right:4px}}
+@media(max-width:900px){#layout{grid-template-columns:1fr}main{max-width:760px}.jump{display:inline-block}.intro{align-items:start}.intro .actions{margin-top:2px}#filters{grid-template-columns:1fr 1.5fr 84px}#filters label:first-child{grid-column:auto}#marks{grid-template-columns:1fr 1fr}.mark{grid-template-columns:minmax(0,1fr) 55px}#experiment{scroll-margin:10px}nav small{display:none}}
+@media(max-width:570px){nav{gap:5px;height:54px}nav strong{font-size:16px;margin-right:4px}nav a{font-size:13px;padding:16px 7px}nav svg{width:23px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.actions{gap:5px}#marks{grid-template-columns:1fr}.mark{grid-template-columns:1fr 76px}#roster{grid-template-columns:repeat(2,minmax(0,1fr))}#roster button{min-height:50px;padding:6px 8px}#filters{grid-template-columns:minmax(0,1fr) 82px}#filters label:first-child{grid-column:1/-1}#field{height:132px}.formation{grid-template-columns:minmax(0,1fr) 76px}#base b{font-size:13px}#base{padding:7px;gap:4px}.line{gap:7px}input,select,label input,label select,.mark select{font-size:16px;height:39px}button{min-height:35px}.tabs button{padding:5px 8px}#loadRow{gap:6px}#layout{margin-top:14px}.panel>section,.panel>details,.section{padding:12px}h2{font-size:16px}main{padding-top:17px}#metrics td{font-size:12px}}
+</style>
+</head>
+<body>
+<header><nav>
+<svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 1 29 8v16l-13 7L3 24V8zM16 1v30M3 8 29 24M29 8 3 24M10 5l6 4 6-4M10 27l6-4 6 4"/></svg>
+<strong>IceEnv</strong><a href="/engine">Battle</a><a href="/">Boss waves</a><a href="/squad" aria-current="page">Squad lab</a><small>LOCAL · EXPERIMENTAL MODEL</small>
+</nav></header>
+<main>
+<div class="line intro">
+<div><h1>Squad comparison</h1><p>Build two squads of 1–8 units. Each fights the same synthetic encounter independently.</p></div>
+<div class="actions">
+<button id="import">Import setup</button><input type="file" id="file" accept="application/json,.json" hidden>
+<button id="save" disabled>Save setup</button>
+<a class="jump" href="#experiment">Run ↓</a>
+</div></div>
+<div id="alert" role="alert" hidden></div>
+<div id="layout" hidden>
+<form id="editor" class="panel">
+<section>
+<div class="line">
+<div class="tabs" aria-label="Editing squad">
+<button type="button" id="sideA" aria-pressed="true">Squad A</button><button type="button" id="sideB" aria-pressed="false">Squad B</button>
+</div>
+<div class="actions"><button type="button" id="undo" disabled>Undo</button><button type="button" id="copy">Copy A → B</button></div>
+</div>
+<div class="row" id="loadRow"><select id="presets" aria-label="Squad preset"></select><button type="button" id="load">Load preset</button></div>
+<div id="roster" aria-label="Unit slots"></div>
+</section>
+<section>
+<div class="line"><h2 id="unitTitle">Selected unit</h2><div class="actions">
+<button type="button" id="duplicate">Duplicate</button><button type="button" id="remove">Remove</button>
+</div></div>
+<div id="filters">
+<label>Find a form<input type="search" id="search" placeholder="Name, ID, faction…" autocomplete="off"></label>
+<label><span id="matches">Unit form</span><select id="form"></select></label>
+<label>Level<input id="level" type="number" min="1" max="50000" required></label>
+</div>
+<div id="base"></div>
+<p id="ability"></p><p class="warn micro" id="promotion" hidden></p>
+<div class="line"><h3>Imprints</h3><small id="capacity"></small></div>
+<div id="marks"></div>
+<p id="limitations" class="micro"></p>
+</section>
+<section>
+<div class="line"><h2>Starting positions</h2><small>Enemies approach from the right</small></div>
+<div class="formation">
+<canvas id="field" aria-label="Squad positions. Select a numbered unit above and use X and Y to move it."></canvas>
+<div id="coord"><label>X · 234–394<input id="x" type="number" min="234" max="394" required></label><label>Y · 174–244<input id="y" type="number" min="174" max="244" required></label></div>
+</div>
+<p id="fieldHint">Drag a numbered unit or tap empty space to move the selected unit.</p>
+</section>
+<details><summary>Model limits and shared assumptions</summary>
+<p>The catalog lists base stats. Levels and combat effects apply during the simulation. Skill labels identify the unit and do not guarantee that the model reproduces the skill.</p>
+<p>An asterisk marks an imprint outside the model. Its level is saved in the setup. Other interactions may also be simplified. The editor enforces slot counts and excludes duplicate imprints on one unit. It does not check acquisition costs or campaign availability.</p>
+<p>Enemy counts, timing, HP, damage and ranges are synthetic inputs. No official wave, run history or ranking is reproduced. Combat proceeds automatically once each trial starts.</p>
+</details>
+</form>
+<aside>
+<form id="experiment" class="panel">
+<section id="conditions">
+<div class="line"><h2>Synthetic encounter</h2>
+<select id="scenario" aria-label="Encounter type">
+<option value="pack">Pack</option><option value="boss">Single boss</option><option value="judgment">Judgment</option><option value="ranged">Ranged</option><option value="swarm">Swarm</option>
+</select></div>
+<div class="grid4">
+<label>Enemies<input id="enemies" type="number" value="10" min="1" max="40" required></label>
+<label>HP per enemy<input id="hp" type="number" value="50000" min="1" max="1e30" step="any" required></label>
+<label>Enemy ATK<input id="atk" type="number" value="150" min="0" max="1e20" step="any" required></label>
+<label>Enemy range<input id="range" type="number" value="90" min="10" max="300" required></label>
+<label>Spawn gap (s)<input id="spawn" type="number" value="0.5" min="0" max="5" step="any" required></label>
+<label>Limit (s)<input id="limit" type="number" value="90" min="5" max="450" required></label>
+<label>First seed<input id="seed" type="number" value="53" min="0" max="2147483600" required></label>
+<label>Trials (1–20)<input id="count" type="number" value="5" min="1" max="20" required></label>
+</div>
+<p>Changing encounter type loads editable enemy settings. Each trial uses the next seed. A timeout leaves the outcome unknown.</p>
+<button class="primary" id="run" type="submit">Compare squads</button>
+<div id="state" role="status">Loading catalog…</div>
+</section></form>
+<section class="panel" id="report" hidden>
+<section>
+<div class="line"><h2>Trial results</h2><div class="actions">
+<button id="csv">Rows CSV</button><button id="json">Report JSON</button>
+</div></div>
+<small id="subtitle"></small>
+<div class="scroll"><table id="metrics"><thead><tr><th>Metric</th><th class="a">Squad A</th><th class="b">Squad B</th></tr></thead><tbody></tbody></table></div>
+<p id="paired"></p>
+</section>
+<section>
+<div class="line"><h2 id="traceTitle">First seed</h2>
+<div class="tabs"><button id="health" aria-pressed="true">Enemy HP</button><button id="allies" aria-pressed="false">Allies</button><button id="targets" aria-pressed="false">Enemies</button></div></div>
+<div class="legend"><span class="a">Squad A</span><span class="b">Squad B</span></div>
+<canvas id="plot" tabindex="0" aria-label="First seed comparison. Use the arrow keys to read individual times."></canvas>
+<p id="probe" aria-live="polite">Point at the curves or use the arrow keys.</p>
+</section>
+<details><summary>Unit diagnostics <span class="micro" id="seatSeed"></span></summary>
+<p>Expand a seat for attacks, casts, incoming damage and a breakdown by source. Basic damage can include extra hits and clone effects.</p>
+<div id="seatTools" class="line">
+<label>Trial seed<select id="seatChoice"></select></label>
+<button id="seatCSV">Seats CSV</button>
+</div>
+<div class="diagLine diagHead"><span>Unit</span><span>HP removed</span><span>Healing</span></div>
+<div id="seats"></div>
+</details>
+<details><summary>Combat events <span class="micro" id="eventSeed"></span></summary>
+<p id="eventLimit"></p>
+<div class="eventFilters">
+<label>Squad<select id="eventSide"><option value="">Both</option><option value="a">A</option><option value="b">B</option></select></label>
+<label>Participant<select id="eventSeat"></select></label>
+<label>Event type<select id="eventType"></select></label>
+</div>
+<div id="eventWrap" class="scroll" tabindex="0" aria-label="Filtered combat events">
+<table id="events"><thead><tr><th>Time</th><th>Side</th><th>Event</th><th>From</th><th>To</th><th>Damage</th><th>Healing</th></tr></thead><tbody></tbody></table>
+</div>
+<div id="eventPage" class="line"><span id="eventCount" role="status"></span>
+<div class="actions"><button id="previous" aria-label="Previous event page">Back</button><button id="next" aria-label="Next event page">Next</button><button id="eventCSV">Filtered CSV</button></div>
+</div>
+<p>Unit numbers refer to the squad in the Side column. Each squad faces a separate group of enemies. Rows at the same time retain their order within each trial.</p>
+</details>
+<details open><summary>Simulation notes</summary><ul id="notes"></ul></details>
+<details><summary>Individual trials</summary><div class="scroll">
+<table id="results"><thead><tr><th>Seed</th><th>Team</th><th>Outcome</th><th>Time</th><th>Damage</th><th>Kills</th><th>Alive</th></tr></thead><tbody></tbody></table>
+</div><p>Damage measures effective HP lost. Average clear time includes wins only. JSON includes both teams, settings, trial rows, notes and trajectory samples.</p></details>
+</section>
+</aside></div>
+<p id="pending">Loading the local squad catalog…</p>
+<footer>Research surrogate · Use repeated trials to screen candidate builds. Verify predictions independently before relying on them.</footer>
+</main>
+<script nonce="__NONCE__">
+'use strict';
+const $=id=>document.getElementById(id);
+const element=(parent,tag,text)=>{
+ const el=document.createElement(tag);
+ if(text!==undefined)el.textContent=text;
+ parent.appendChild(el);return el;
+};
+const option=(parent,id,label)=>{const e=element(parent,'option',label);e.value=id;return e};
+const clean=o=>JSON.parse(JSON.stringify(o));
+const sides=['a','b'], fields=['enemies','hp','atk','spawn','range','limit','seed','count'];
+const bounds={enemies:[1,40],hp:[1,1e30],atk:[0,1e20],range:[10,300],spawn:[0,5],limit:[5,450],seed:[0,2147483600],count:[1,20]};
+const modes={pack:[10,50000,150,.5,90],boss:[1,500000,350,0,90],judgment:[12,70000,225,.3,120],ranged:[8,45000,170,.5,220],swarm:[30,12000,65,.15,45]};
+const colors={a:'#00786b',b:'#b84c1d'},roman=['','I','II','III','IV','V'];
+const positions=[[390,175],[390,201],[390,243],[341,175],[341,201],[341,243],[292,175],[292,201]];
+const num=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const compact=n=>Math.abs(n)>=1e8?Number(n).toExponential(3):num(n);
+const sec=n=>n==null?'—':num(n)+' s';
+const upper=s=>s.toUpperCase();
+let catalog,units,markList,modeled,teams,side='a',selected=0,report=null,resultCfg=null;
+let undo=[],moving=null,revision=0,pending=false,axis=3,hover=null,plotBox=null;
+const team=()=>teams[side],unit=()=>team()[selected],formInfo=()=>units.get(unit().id);
+const code=(v)=>typeof v==='string'?v:(v&&v.name_en)||(v&&v.name)||(v&&v.id)||'';
+const markedName=k=>catalog.marks[k]+(modeled.has(k)?'':' *');
+function note(text,warn=false){$('state').textContent=text;$('state').classList.toggle('warn',warn)}
+function alertText(text=''){$('alert').textContent=text;$('alert').hidden=!text}
+function changed(){
+ revision++;
+ if(!pending)note(report?'Setup changed. Results and downloads still show the last completed run.':'Ready to compare.',!!report);
+}
+function before(){
+ undo.push({teams:clean(teams),side,selected,settings:settings()});
+ if(undo.length>30)undo.shift();
+ $('undo').disabled=false;
+}
+function settings(){
+ const obj={mode:$('scenario').value};
+ for(const f of fields)obj[f]=Number($(f).value);
+ return obj;
+}
+function setSettings(obj){
+ $('scenario').value=obj.mode;
+ $('enemies').readOnly=obj.mode==='boss';
+ for(const f of fields)$(f).value=obj[f];
+}
+function configuration(){return {a:clean(teams.a),b:clean(teams.b),...settings()}}
+function checkNumber(v,lo,hi,field,integer=true){
+ if(!Number.isFinite(v)||v<lo||v>hi||(integer&&!Number.isInteger(v)))throw Error(field+' must be '+(integer?'an integer ':'')+'between '+lo+' and '+hi+'.');
+ return v;
+}
+function checkTeam(list){
+ if(!Array.isArray(list)||list.length<1||list.length>8)throw Error('Each squad needs 1 to 8 units.');
+ return list.map(item=>{
+  if(!item||!units.has(item.id))throw Error('Unknown unit ID.');
+  const u=units.get(item.id),marks=item.marks;
+  if(!marks||typeof marks!=='object'||Array.isArray(marks)||Object.keys(marks).length>u.slots)throw Error('Invalid imprint slots on '+u.name+'.');
+  const parsed=Object.create(null);
+  for(const [k,v] of Object.entries(marks)){
+   if(!Object.hasOwn(catalog.marks,k))throw Error('Unknown imprint on '+u.name+'.');
+   parsed[k]=checkNumber(v,1,5,'Imprint level');
+  }
+  return {id:item.id,level:checkNumber(item.level,1,50000,'Level'),x:checkNumber(item.x,234,394,'X'),y:checkNumber(item.y,174,244,'Y'),marks:parsed};
+ });
+}
+function validate(obj){
+ if(!obj||!Object.hasOwn(modes,obj.mode))throw Error('Choose a supported encounter.');
+ const cfg={mode:obj.mode,a:checkTeam(obj.a),b:checkTeam(obj.b)};
+ for(const f of fields)cfg[f]=checkNumber(obj[f],...bounds[f],f,!['hp','atk','spawn'].includes(f));
+ if(cfg.mode==='boss'&&cfg.enemies!==1)throw Error('Single boss mode requires one enemy.');
+ return cfg;
+}
+function defaultPosition(){
+ return positions.find(([x,y])=>!team().some(p=>p.x===x&&p.y===y))||positions[0];
+}
+function add(duplicate=false){
+ if(team().length>=8)return;
+ before();
+ const [x,y]=defaultPosition();
+ const m=duplicate?clean(unit()):{id:catalog.units[0].id,level:unit().level,marks:{}};
+ team().push({...m,x,y});selected=team().length-1;redraw();changed();
+ if(!duplicate)$('search').focus();
+}
+function switchSide(next){
+ side=next;selected=Math.min(selected,team().length-1);redraw();
+}
+function drawRoster(){
+ const grid=$('roster');grid.replaceChildren();
+ for(const s of sides){
+  const tab=$('side'+upper(s));
+  tab.textContent='Squad '+upper(s)+' · '+teams[s].length;
+  tab.setAttribute('aria-pressed',String(s===side));
+ }
+ $('copy').textContent=side==='a'?'Copy A → B':'Copy B → A';
+ team().forEach((p,i)=>{
+  const info=units.get(p.id),btn=element(grid,'button');
+  btn.type='button';btn.setAttribute('aria-pressed',String(i===selected));const keys=Object.keys(p.marks);
+  btn.title=info.name+' · '+info.id+' · '+keys.map(k=>catalog.marks[k]+' '+roman[p.marks[k]]).join(', ');
+  element(btn,'b',(i+1)+'  '+info.name);
+  element(btn,'small','Lv '+p.level+' · '+keys.length+'/'+info.slots+' marks');
+  const last=keys[keys.length-1];
+  element(btn,'small',last?catalog.marks[last]+' '+roman[p.marks[last]]:'Empty');
+  btn.onclick=()=>{selected=i;redraw()};
+ });
+ if(team().length<8){
+  const btn=element(grid,'button','+ Add unit');btn.type='button';btn.className='add';btn.onclick=()=>add();
+  for(let i=team().length+1;i<8;i++)element(grid,'div').className='vacant';
+ }
+ $('duplicate').disabled=team().length>=8;$('remove').disabled=team().length===1;
+}
+function filter(){
+ const term=$('search').value.trim().toLowerCase(),select=$('form');
+ const results=catalog.units.filter(u=>[u.name,u.id,u.grade,u.faction].join(' ').toLowerCase().includes(term));
+ select.replaceChildren();
+ $('matches').textContent='Unit form · '+results.length;
+ if(!results.some(u=>u.id===unit().id))option(select,'',results.length?'Choose a match':'No matches');
+ for(const u of results)option(select,u.id,u.name+' · '+u.id+' · '+u.grade);
+ select.value=results.some(u=>u.id===unit().id)?unit().id:'';
+}
+function setUnit(id){
+ if(!id||!units.has(id)||id===unit().id)return;
+ before();unit().id=id;
+ const entries=Object.entries(unit().marks),cap=formInfo().slots;
+ unit().marks=Object.fromEntries(entries.slice(0,cap));redraw();changed();
+ if(entries.length>cap)alertText('The new form has fewer slots. Removed the last '+(entries.length-cap)+' imprint(s). Undo restores the previous unit.');
+}
+function drawLevelWarning(){
+ const value=formInfo().min_level;
+ $('promotion').hidden=!(value>unit().level);
+ $('promotion').textContent='Below the catalog promotion level ('+value+'). Treat this setup as hypothetical.';
+}
+function drawMarks(){
+ const info=formInfo(),grid=$('marks'),entries=Object.entries(unit().marks);
+ grid.replaceChildren();$('capacity').textContent=entries.length+' of '+info.slots+' equipped';
+ for(let i=0;i<info.slots;i++){
+  const [key,value]=entries[i]||['',5];
+  const row=element(grid,'div');row.className='mark';
+  const mark=element(row,'select'),lev=element(row,'select');
+  mark.setAttribute('aria-label','Imprint '+(i+1));lev.setAttribute('aria-label','Imprint '+(i+1)+' rank');
+  option(mark,'','Empty slot');
+  for(const k of markList)if(k===key||!Object.hasOwn(unit().marks,k))option(mark,k,markedName(k));
+  for(let j=1;j<=5;j++)option(lev,j,roman[j]);
+  mark.value=key;lev.value=value;lev.disabled=!key;
+  mark.onchange=()=>{
+   before();if(mark.value)entries[i]=[mark.value,+lev.value];else entries.splice(i,1);
+   unit().marks=Object.fromEntries(entries.filter(Boolean));drawMarks();drawRoster();changed();
+  };
+  lev.onchange=()=>{before();unit().marks[key]=+lev.value;changed()};
+ }
+ const omitted=entries.filter(([k])=>!modeled.has(k)).map(([k])=>catalog.marks[k]);
+ $('limitations').textContent=omitted.length?'Unmodeled on this unit: '+omitted.join(', ')+'.':'* Stored in the setup, excluded from modeled effects.';
+}
+function redraw(){
+ alertText();document.body.classList.toggle('editB',side==='b');
+ drawRoster();$('search').value='';filter();
+ const u=unit(),info=formInfo();
+ $('unitTitle').textContent=upper(side)+(selected+1)+' · '+info.name;
+ for(const k of ['level','x','y'])$(k).value=u[k];
+ $('base').replaceChildren();
+ for(const [k,label] of [['hp','Base HP'],['atk','Base ATK'],['aspd','Atk / s'],['distance','Reach']]){
+  const el=element($('base'),'div');element(el,'span',label);element(el,'b',num(info[k]));
+ }
+ $('ability').textContent=['Rank '+info.rank,info.grade,code(info.faction)||'No faction','Skill: '+(code(info.skill)||'—')].join(' · ')+' · Skill effects may be omitted or simplified.';
+ drawLevelWarning();drawMarks();drawField();
+}
+function painter(el){
+ const w=el.clientWidth,h=el.clientHeight,d=Math.min(3,window.devicePixelRatio||1);
+ el.width=w*d;el.height=h*d;
+ const ctx=el.getContext('2d');ctx.scale(d,d);ctx.font='12px system-ui';ctx.textBaseline='middle';ctx.textAlign='center';
+ return {ctx,w,h};
+}
+function geo(canvas){
+ const w=canvas.clientWidth-36,h=canvas.clientHeight-36;
+ return {x:v=>18+(v-234)*w/160,y:v=>18+(v-174)*h/70,
+        ix:v=>Math.round(234+160*Math.max(0,Math.min(1,(v-18)/w))),
+        iy:v=>Math.round(174+70*Math.max(0,Math.min(1,(v-18)/h)))};
+}
+function drawField(){
+ if(!teams)return;
+ const el=$('field'),{ctx,w,h}=painter(el),g=geo(el);
+ ctx.strokeStyle='#d4e6e3';ctx.lineWidth=1;
+ for(let i=0;i<=8;i++){
+  ctx.beginPath();ctx.moveTo(g.x(234+i*20),0);ctx.lineTo(g.x(234+i*20),h);ctx.stroke();
+ }
+ for(let i=0;i<=7;i++){
+  ctx.beginPath();ctx.moveTo(0,g.y(174+i*10));ctx.lineTo(w,g.y(174+i*10));ctx.stroke();
+ }
+ const draw=i=>{
+  const u=team()[i],x=g.x(u.x),y=g.y(u.y),active=i===selected;
+  ctx.beginPath();ctx.arc(x,y,active?13:11,0,2*Math.PI);
+  ctx.fillStyle=active?colors[side]:'#fff';ctx.fill();ctx.strokeStyle=colors[side];ctx.lineWidth=active?2.5:1.5;ctx.stroke();
+  ctx.fillStyle=active?'#fff':colors[side];ctx.font='bold 12px system-ui';ctx.fillText(String(i+1),x,y+.5);
+ };
+ team().forEach((p,i)=>{if(i!==selected)draw(i)});draw(selected);
+ const overlap=team().some((p,i)=>team().some((q,j)=>j<i&&p.x===q.x&&p.y===q.y));
+ $('fieldHint').textContent=overlap?'Some positions overlap. Select a roster card to move that unit.':'Drag a unit or tap empty space to move the selected unit.';
+}
+function cursor(e,el){
+ const rect=el.getBoundingClientRect();return [e.clientX-rect.left-el.clientLeft,e.clientY-rect.top-el.clientTop];
+}
+function drag(e){
+ if(!moving||moving.id!==e.pointerId)return;
+ const el=$('field'),g=geo(el),[dx,dy]=cursor(e,el),x=g.ix(dx),y=g.iy(dy);
+ if(x===unit().x&&y===unit().y)return;
+ if(!moving.saved){before();moving.saved=true;changed()}
+ unit().x=x;unit().y=y;$('x').value=x;$('y').value=y;drawField();
+}
+$('field').onpointerdown=e=>{
+ if(e.button!==0||moving)return;
+ const el=$('field'),g=geo(el),[x,y]=cursor(e,el);
+ let best=17,hit=-1;
+ team().forEach((p,i)=>{const d=Math.hypot(g.x(p.x)-x,g.y(p.y)-y);if(d<best){best=d;hit=i}});
+ if(hit>=0){selected=hit;redraw()}
+ el.setPointerCapture(e.pointerId);moving={id:e.pointerId,saved:false};
+ if(hit<0)drag(e);
+};
+$('field').onpointermove=drag;
+$('field').onlostpointercapture=()=>{moving=null};
+$('sideA').onclick=()=>switchSide('a');$('sideB').onclick=()=>switchSide('b');
+$('copy').onclick=()=>{before();const s=side==='a'?'b':'a';teams[s]=clean(team());switchSide(s);changed()};
+$('undo').onclick=()=>{
+ const prev=undo.pop();if(!prev)return;
+ teams=prev.teams;side=prev.side;selected=prev.selected;setSettings(prev.settings);
+ $('undo').disabled=!undo.length;redraw();changed();
+};
+$('load').onclick=()=>{
+ try{const next=checkTeam(catalog.presets[$('presets').value].team);
+ before();teams[side]=next;selected=0;redraw();changed()}catch(e){alertText(e.message)}
+};
+$('search').oninput=filter;
+$('search').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const v=Array.from($('form').options).find(o=>o.value);if(v)setUnit(v.value)}};
+$('form').onchange=()=>setUnit($('form').value);
+$('duplicate').onclick=()=>add(true);
+$('remove').onclick=()=>{if(team().length>1){before();team().splice(selected,1);selected=Math.min(selected,team().length-1);redraw();changed()}};
+for(const k of ['x','y','level'])$(k).onchange=()=>{
+ if(!$(k).checkValidity()){$(k).reportValidity();return}
+ if(+$(k).value!==unit()[k]){before();unit()[k]=+$(k).value;drawLevelWarning();drawRoster();drawField();changed()}
+};
+$('editor').onsubmit=e=>e.preventDefault();
+$('scenario').onchange=()=>{
+ const mode=$('scenario').value;
+ const [enemies,hp,atk,spawn,range]=modes[mode];
+ setSettings({...settings(),mode,enemies,hp,atk,spawn,range});changed();
+};
+$('experiment').oninput=changed;
+function tableRow(body,values){
+ const tr=element(body,'tr');for(const value of values)element(tr,'td',value);
+}
+const eventPageSize=50;
+let events=[],filtered=[],pageIndex=0,seatRows=[];
+function sourceLabel(raw){
+ const key=String(raw||'');
+ if(key.startsWith('trigger_'))return 'Trigger · '+sourceLabel(key.slice(8));
+ if(Object.hasOwn(catalog.marks,key))return catalog.marks[key];
+ return key.replaceAll('_',' ').replace(/^./,v=>v.toUpperCase())||'—';
+}
+function showSeats(){
+ const seed=Number($('seatChoice').value),list=$('seats');
+ list.replaceChildren();seatRows=[];
+ $('seatSeed').textContent='Seed '+seed;
+ for(const side of sides){
+  const trial=report[side].rows.find(r=>r.seed===seed);
+  const rows=trial&&Array.isArray(trial.seats)?trial.seats:[];
+  if(!rows.length)element(list,'p','No seat data available for squad '+upper(side)+'.');
+  for(const r of rows){
+   const uid=upper(side)+r.seat,info=units.get(r.id),name=info?info.name:r.id;
+   const details=element(list,'details'),summary=element(details,'summary');
+   summary.className='diagLine';
+   const label=element(summary,'span',uid+' · '+name);label.className=side;label.title=uid+' · '+name+' · '+r.id;
+   element(summary,'span',compact(r.damage));element(summary,'span',compact(r.healing));
+   element(details,'p',[name,r.id,r.attack_type||'attack',num(r.attacks)+' attacks',num(r.casts)+' casts',
+     r.damage_taken==null?'':compact(r.damage_taken)+' taken'].filter(Boolean).join(' · '));
+   const hits=r.triggers||{},dealt=r.damage_by_source||{};
+   const keys=Array.from(new Set([...Object.keys(hits),...Object.keys(dealt)]))
+     .sort((a,b)=>(dealt[b]||0)-(dealt[a]||0)||a.localeCompare(b));
+   if(keys.length){
+    const wrap=element(details,'div');wrap.className='scroll';
+    const table=element(wrap,'table'),head=element(element(table,'thead'),'tr');
+    for(const col of ['Source','Triggers','HP removed'])element(head,'th',col);
+    const body=element(table,'tbody');
+    for(const key of keys)tableRow(body,[sourceLabel(key),hits[key]==null?'—':num(hits[key]),dealt[key]==null?'—':compact(dealt[key])]);
+   }else element(details,'p','No attributed damage or triggers.');
+   seatRows.push([seed,upper(side),r.seat,r.id,r.attack_type||'',r.attacks,r.casts,r.damage,r.damage_taken??'',r.healing,JSON.stringify(hits),JSON.stringify(dealt)]);
+  }
+ }
+ $('seatCSV').disabled=!seatRows.length;
+}
+function actor(key){
+ if(!key)return '—';
+ return String(key).replace(/^A(?=\d)/,'Unit ').replace(/^E(?=\d)/,'Enemy ');
+}
+function showEvents(){
+ const body=$('events').tBodies[0],start=eventPageSize*pageIndex;
+ body.replaceChildren();
+ const slice=filtered.slice(start,start+eventPageSize);
+ for(const e of slice){
+  tableRow(body,[sec(e.time),upper(e.side),sourceLabel(e.type),actor(e.source),actor(e.target),
+    e.damage?compact(e.damage):'—',e.healing?compact(e.healing):'—']);
+ }
+ $('previous').disabled=!pageIndex;
+ $('next').disabled=start+slice.length>=filtered.length;
+ $('eventCSV').disabled=!filtered.length;
+ $('eventCount').textContent=filtered.length?(start+1)+'–'+(start+slice.length)+' of '+num(filtered.length):
+   events.length?'No events match these filters.':'No events recorded.';
+ $('eventWrap').scrollTop=0;
+}
+function filterEvents(){
+ const side=$('eventSide').value,seat=$('eventSeat').value,type=$('eventType').value;
+ filtered=events.filter(e=>(!side||side===e.side)&&(!seat||e.source===seat||e.target===seat)&&(!type||e.type===type));
+ pageIndex=0;showEvents();
+}
+function diagnostics(){
+ const select=$('seatChoice');
+ select.replaceChildren();
+ for(const row of report.a.rows)option(select,row.seed,String(row.seed));
+ select.value=resultCfg.seed;showSeats();
+ $('eventSeed').textContent='Seed '+resultCfg.seed;
+ const limits=[];
+ events=[];
+ for(const side of sides){
+  const rows=Array.isArray(report[side].events)?report[side].events:[];
+  const total=report[side].events_total??rows.length;
+  for(const event of rows)events.push({...event,side});
+  limits.push(upper(side)+': '+num(rows.length)+' of '+num(total));
+ }
+ events.sort((a,b)=>a.time-b.time);
+ $('eventLimit').textContent='First seed only. Up to 600 events per squad. '+limits.join(' · ')+'.';
+ const seats=$('eventSeat'),types=$('eventType');
+ seats.replaceChildren();types.replaceChildren();
+ option(seats,'','Any');option(types,'','All events');
+ const ids=Array.from(new Set(events.flatMap(e=>[e.source,e.target]).filter(Boolean)));
+ for(const id of ids.sort((a,b)=>a.localeCompare(b,'en',{numeric:true})))option(seats,id,actor(id));
+ for(const type of Array.from(new Set(events.map(e=>e.type))).sort())option(types,type,sourceLabel(type));
+ for(const key of ['eventSide','eventSeat','eventType'])$(key).value='';
+ filterEvents();
+}
+$('seatChoice').onchange=showSeats;
+for(const key of ['eventSide','eventSeat','eventType'])$(key).onchange=filterEvents;
+$('previous').onclick=()=>{if(pageIndex>0){pageIndex--;showEvents()}};
+$('next').onclick=()=>{if((pageIndex+1)*eventPageSize<filtered.length){pageIndex++;showEvents()}};
+$('eventCSV').onclick=()=>{
+ const keys=['time','type','source','target','damage','healing'];
+ const rows=filtered.map(e=>[resultCfg.seed,upper(e.side),...keys.map(k=>e[k]??'')]);
+ downloadRows('squad-events-'+resultCfg.seed,[['seed','squad',...keys],...rows]);
+};
+$('seatCSV').onclick=()=>{
+ const cols=['seed','squad','seat','id','attack_type','attacks','casts','damage','damage_taken','healing','triggers_json','damage_by_source_json'];
+ downloadRows('squad-seats-'+$('seatChoice').value,[cols,...seatRows]);
+};
+function renderResults(){
+ const data=report,c=resultCfg;
+ $('report').hidden=false;
+ $('subtitle').textContent=c.mode+' · '+c.enemies+' target'+(c.enemies===1?'':'s')+' · seeds '+c.seed+'–'+(c.seed+c.count-1)+' · '+c.limit+' s limit';
+ const body=$('metrics').tBodies[0];body.replaceChildren();
+ for(const [label,key,format] of [
+  ['Wins / losses / cutoffs',null,null],['Mean clear time','mean_clear',sec],
+  ['Mean HP removed','mean_damage',compact],['Mean kills','mean_kills',num],['Mean survivors','mean_survivors',num]
+ ])tableRow(body,[label,...sides.map(k=>key?format(data[k][key]):[data[k].wins,data[k].losses,data[k].timeouts].join(' / '))]);
+ const paired=[];
+ const details=$('results').tBodies[0];details.replaceChildren();
+ for(const a of data.a.rows){
+  const b=data.b.rows.find(r=>r.seed===a.seed);
+  if(b&&a.outcome==='win'&&b.outcome==='win')paired.push(b.seconds-a.seconds);
+  for(const [name,r] of [['A',a],['B',b]])if(r)tableRow(details,[r.seed,name,r.outcome,sec(r.seconds),compact(r.damage),r.kills,r.survivors]);
+ }
+ const delta=paired.reduce((sum,v)=>sum+v,0)/paired.length;
+ $('paired').textContent=!paired.length?'No seed cleared with both squads. Clear times cannot be paired.':
+   (Math.abs(delta)<.005?'Clear times match within 0.01 s.':'Squad '+(delta>0?'A':'B')+' cleared '+sec(Math.abs(delta))+' faster on average.')+' Paired wins: '+paired.length+' of '+c.count+'.';
+ const notes=$('notes');notes.replaceChildren();
+ const unmodeled=new Set();
+ for(const key of sides)for(const p of c[key])for(const k of Object.keys(p.marks))if(!modeled.has(k))unmodeled.add(catalog.marks[k]);
+ if(unmodeled.size)element(notes,'li','Unmodeled imprints: '+Array.from(unmodeled).join(', ')+'.');
+ for(const text of data.notes||[])element(notes,'li',text);
+ if(!notes.children.length)element(notes,'li','Enemy settings are synthetic. Unit skills and imprint interactions may be approximate or absent.');
+ $('traceTitle').textContent='Seed '+c.seed;
+ hover=null;drawPlot();diagnostics();
+}
+function drawPlot(){
+ if(!report)return;
+ const {ctx,w,h}=painter($('plot')),arrays=sides.map(k=>report[k].traces||[]);
+ const end=Math.max(.5,...arrays.map(rows=>rows.length?rows[rows.length-1][0]:0));
+ const max=axis===3?1:Math.max(1,...arrays.map(rows=>rows.reduce((m,v)=>Math.max(m,v[axis]),0)));
+ const l=42,r=w-10,t=12,b=h-26,x=s=>l+s*(r-l)/end,y=v=>b-Math.min(max,Math.max(0,v))*(b-t)/max;
+ plotBox={l,r,end};
+ ctx.font='11px system-ui';ctx.fillStyle='#526675';ctx.strokeStyle='#dde6e7';
+ const ticks=axis===3?4:Math.min(4,max);
+ for(let i=0;i<=ticks;i++){
+  const n=axis===3?i/4:Math.round(max*i/ticks);
+  ctx.beginPath();ctx.moveTo(l,y(n));ctx.lineTo(r,y(n));ctx.stroke();
+  ctx.textAlign='right';ctx.fillText(axis===3?n*100+'%':String(n),l-7,y(n));
+ }
+ for(let i=0;i<=4;i++){ctx.textAlign=i===0?'left':i===4?'right':'center';ctx.fillText(num(end*i/4)+' s',x(end*i/4),h-9)}
+ const read=[];
+ for(const key of sides){
+  const rows=report[key].traces||[];
+  if(!rows.length){read.push('no samples');continue}
+  ctx.beginPath();ctx.strokeStyle=colors[key];ctx.lineWidth=2.35;ctx.setLineDash(key==='b'?[7,4]:[]);
+  rows.forEach((v,i)=>{if(i===0)ctx.moveTo(x(v[0]),y(v[axis]));else ctx.lineTo(x(v[0]),y(v[axis]))});ctx.stroke();
+  const last=rows[rows.length-1];
+  const within=hover!=null&&hover<=last[0]&&hover>=rows[0][0];
+  const point=within?rows.reduce((a,v)=>Math.abs(v[0]-hover)<Math.abs(a[0]-hover)?v:a):last;
+  ctx.beginPath();ctx.fillStyle=colors[key];ctx.arc(x(point[0]),y(point[axis]),3.5,0,2*Math.PI);ctx.fill();
+  read.push(within?(axis===3?num(100*point[axis])+'%':String(point[axis])):'—');
+ }
+ if(hover!=null){
+  ctx.setLineDash([2,3]);ctx.lineWidth=1;ctx.strokeStyle='#516674';
+  ctx.beginPath();ctx.moveTo(x(hover),t);ctx.lineTo(x(hover),b);ctx.stroke();
+ }
+ $('probe').textContent=hover==null?'First trial only. Inspect the curves with a pointer or the arrow keys.':
+  sec(hover)+' · A '+read[0]+' · B '+read[1]+' · nearest samples';
+}
+for(const [id,m] of [['health',3],['allies',1],['targets',2]])$(id).onclick=()=>{
+ axis=m;for(const tab of ['health','allies','targets'])$(tab).setAttribute('aria-pressed',String(tab===id));drawPlot();
+};
+function inspect(t){hover=Math.min(plotBox.end,Math.max(0,t));drawPlot()}
+$('plot').onpointermove=e=>{if(plotBox)inspect((cursor(e,$('plot'))[0]-plotBox.l)/(plotBox.r-plotBox.l)*plotBox.end)};
+$('plot').onpointerleave=()=>{hover=null;drawPlot()};
+$('plot').onkeydown=e=>{
+ if(plotBox&&['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();inspect((hover||0)+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?5:.5));
+ }
+};
+window.addEventListener('resize',()=>{drawField();drawPlot()});
+function download(name,text,mime){
+ const link=element(document.body,'a');link.download=name;
+ const url=URL.createObjectURL(new Blob([text],{type:mime}));
+ link.href=url;link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+function downloadJSON(name,obj){download(name+'.json',JSON.stringify(obj,null,2),'application/json')}
+$('save').onclick=()=>{
+ if(!$('editor').reportValidity()||!$('experiment').reportValidity())return;
+ try{downloadJSON('squad-setup',validate(configuration()))}catch(e){alertText(e.message)}
+};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';
+ if(!file||!catalog)return;
+ try{
+  if(file.size>1048576)throw Error('Choose a setup JSON file smaller than 1 MiB.');
+  const data=JSON.parse(await file.text()),cfg=validate(data.config||data);
+  before();teams={a:cfg.a,b:cfg.b};side='a';selected=0;setSettings(cfg);redraw();changed();
+ }catch(error){alertText('Import failed. '+error.message)}
+};
+$('json').onclick=()=>downloadJSON('squad-report-'+resultCfg.seed,{config:resultCfg,results:report});
+function quote(v){
+ let s=String(v);if(typeof v==='string'&&/^[=+@-]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';
+}
+function downloadRows(stem,rows){
+ download(stem+'.csv',rows.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n','text/csv;charset=utf-8');
+}
+$('csv').onclick=()=>{
+ const keys=['seed','outcome','seconds','kills','survivors','damage'];
+ const lines=[['squad','mode',...fields.filter(k=>k!=='seed'),...keys]];
+ for(const key of sides)for(const row of report[key].rows){
+  lines.push([upper(key),resultCfg.mode,...fields.filter(k=>k!=='seed').map(k=>resultCfg[k]),...keys.map(k=>row[k])]);
+ }
+ downloadRows('squad-trials-'+resultCfg.seed,lines);
+};
+async function run(event){
+ if(event)event.preventDefault();
+ if(pending||!$('editor').reportValidity()||!$('experiment').reportValidity())return;
+ const start=revision;
+ try{
+  alertText();const cfg=validate(configuration());
+  pending=true;$('run').disabled=true;
+  note('Running '+cfg.count+' paired trials…');
+  const response=await fetch('/squad/run',{method:'POST',headers:{'Content-Type':'application/json','X-Ice-Lab':'__NONCE__'},body:JSON.stringify(cfg)});
+  const data=await response.json();
+  if(!response.ok)throw Error(data.error||'Could not compare squads.');
+  resultCfg=cfg;report=data;renderResults();
+  if(start===revision)note('Done. Exports reflect this comparison.');
+  else note('Settings changed during the run. Compare again to update the results.',true);
+ }catch(error){note(error.message,true)}
+ finally{pending=false;$('run').disabled=false}
+}
+$('experiment').onsubmit=run;
+async function boot(){
+ $('import').disabled=true;
+ try{
+  const response=await fetch('/catalog',{headers:{'X-Ice-Lab':'__NONCE__'}});
+  if(!response.ok)throw Error('Catalog request failed.');
+  catalog=await response.json();units=new Map(catalog.units.map(u=>[u.id,u]));
+  for(const [key,m] of Object.entries(catalog.scenarios||{})){
+   if(Object.hasOwn(modes,key))modes[key]=[m.enemies,m.hp,m.atk,m.spawn,m.range];
+  }
+  markList=Object.keys(catalog.marks).sort((a,b)=>catalog.marks[a].localeCompare(catalog.marks[b]));
+  modeled=new Set(catalog.modeled_marks||[]);
+  const ids=Object.keys(catalog.presets);
+  for(const id of ids)option($('presets'),id,catalog.presets[id].name);
+  $('presets').value=ids.includes('baseline')?'baseline':ids[0];
+  teams={a:checkTeam(catalog.presets[$('presets').value].team),b:checkTeam((catalog.presets.volley||catalog.presets[ids[1]||ids[0]]).team)};
+  $('layout').hidden=false;$('pending').hidden=true;$('save').disabled=false;$('import').disabled=false;
+  redraw();await run();
+ }catch(e){$('pending').hidden=false;$('pending').textContent='Open /squad through the local server. '+e.message}
+}
+boot();
+</script>
+</body></html>

@@ -1,6 +1,6 @@
 # Local comparison dashboard
 
-Place `sandbox.py`, `sandbox.html` and `env.py` in the same directory. From that directory run the following command with Python 3.9 or later.
+Keep the repository together, including `data/`. From its root run the following command with Python 3.9 or later.
 
 ```sh
 python3 sandbox.py
@@ -8,9 +8,18 @@ python3 sandbox.py
 
 Open the printed `http://127.0.0.1:…/` URL in a browser. Leave the terminal running and press Control-C to stop. The OS chooses a free port. To request a particular port use `python3 sandbox.py --port 8765`. Use the printed address so the host and origin match. Opening the HTML file directly cannot run the simulation.
 
-The dashboard needs only the Python standard library and a browser. It serves one in-memory page and accepts small same-origin JSON experiment requests at `POST /run` over IPv4 loopback. It writes no experiment files. Export buttons let the browser save the completed result. No installation, game data, network service or API key is required.
+The dashboard needs only the Python standard library and a browser. It serves two pages and a read-only catalog. It accepts same-origin JSON at `POST /run` and `POST /squad/run` over IPv4 loopback. It writes no experiment files. Export buttons let the browser save the completed result. No installation, game data, network service or API key is required.
 
-## First comparison
+## Squad lab
+
+Open the first link ending in `/squad`. Load two presets or edit each seat. Drag the starting points, change level and imprints, then select a group, swarm, ranged, judgment or boss scenario. HP and attack apply to **each** enemy. Try a new seed range, then export the setup to make your result reproducible. The setup JSON is the `config` object for [agent requests](AGENTS.md).
+
+These scenarios probe [simplified combat](squad.md). They have no campaign wave number. The traces show the first paired seed only. The remaining HP fraction includes unspawned enemies. A trial can have zero active enemies and still be waiting for reinforcements.
+
+## Boss waves
+
+Open the second URL ending in `/` for a fixed, calibrated boss experiment.
+
 
 The fixed baseline gives Soul Split to two units. The initial candidate removes those two imprints, leaving their slots empty. Both builds use the same eight level 1000 Seraphs, encounter and random seeds. The first comparison runs on page load. Choose a preset or edit the candidate, then select **Run comparison**. The results and exports retain the last completed configuration until the next run finishes.
 
