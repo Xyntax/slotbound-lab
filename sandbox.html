@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>IceEnv · Boss wave lab</title>
+<style nonce="__NONCE__">
+:root{--ink:#172a37;--dim:#536775;--line:#dce4e5;--soft:#f2f6f6;--base:#00796a;--pick:#b7491c}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f5;color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#132733;color:#faffff}
+header>div,main{max-width:1330px;margin:auto;padding:0 32px}
+header>div,.top,.legend,.buttons,.metricHeader,.tabs,.row{display:flex;align-items:center;gap:12px}
+header>div{height:60px}
+header svg{color:#81e0ce}
+header strong{font-size:19px;letter-spacing:-.5px}
+header span{color:#c0d2dc;font-size:13px}
+.right{margin-left:auto}
+header .right{color:#9be2d5;font-size:12px;letter-spacing:.5px}
+main{padding-top:25px;padding-bottom:32px}
+.top,.metricHeader{justify-content:space-between;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,2vw,31px);line-height:1.22;letter-spacing:-.95px}
+h2{font-size:16px;letter-spacing:-.3px}
+h3{font-size:12px;letter-spacing:.7px;text-transform:uppercase}
+p,.note{color:var(--dim);font-size:13px}
+.top p{margin-top:5px}
+button,input,select{font:inherit;color:inherit;background:#fff;border:1px solid #c8d3d6;border-radius:7px;padding:7px 10px;min-width:0}
+button,select,summary{cursor:pointer}
+button{font-weight:600;font-size:13px}
+button:hover,select:hover{border-color:var(--base);color:var(--base)}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #06a4a6;outline-offset:2px}
+.buttons{gap:8px}
+.grid{display:grid;grid-template-columns:308px minmax(0,1fr);gap:18px;align-items:start;margin-top:20px}
+.box{border:1px solid var(--line);background:white;border-radius:12px;box-shadow:0 2px 4px #1c424405}
+form{overflow:hidden}
+fieldset{padding:17px 19px;border:0;margin:0;min-width:0}
+fieldset+fieldset,.run{border-top:1px solid var(--line)}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:12px 0 8px}
+label{font-size:12.5px;font-weight:500;display:block}
+.settings input,.settings select,#preset{width:100%;font-size:14px;margin-top:4px;height:35px}
+small{color:var(--dim);font-size:12px}
+#preset{margin:11px 0}
+.marks{display:grid;grid-template-columns:1fr 55px 70px;align-items:center;gap:7px 5px}
+.marks small,.marks span{text-align:center}
+.marks select{font-size:13px;padding:5px 9px;height:31px;color:var(--pick);font-weight:600}
+.marks span{color:var(--base);font-weight:600}
+#slots{margin:12px 0 4px;font-size:12px}
+.run{padding:14px 18px 16px}
+.run button{background:var(--base);width:100%;border:none;color:#fff;font-size:14px;padding:11px}
+.run button:hover{background:#005e53;color:white}
+#notice{margin-top:8px;line-height:1.35;font-size:12px}
+#notice.warn{color:#9b350f;font-weight:600}
+.results{display:grid;gap:14px;min-width:0}
+.compare,.plot{padding:18px 21px}
+#context{color:var(--dim);font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+tr+tr,thead+tbody{border-top:1px solid #e9eeee}
+th,td{padding:7px 5px;text-align:right;white-space:nowrap}
+th{font-size:12px;color:var(--dim);font-weight:600}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+#metrics{margin:7px 0 10px}
+#metrics td:not(:first-child){width:24%;font-weight:600}
+#metrics td:nth-child(2),.base{color:var(--base)}
+#metrics td:nth-child(3),.pick{color:var(--pick)}
+#paired{padding:9px 11px;background:var(--soft);border-radius:6px;font-size:13px}
+.tabs{gap:2px;background:var(--soft);border-radius:7px;padding:3px}
+.tabs button{font-size:12px;background:none;border-color:transparent;color:var(--dim);padding:5px 10px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--line)}
+.legend{font-size:12px;gap:20px;margin:6px 0;flex-wrap:wrap}
+.legend span:before{display:inline-block;width:21px;content:"";margin-right:6px;vertical-align:middle;border-top:3px solid}
+.legend .pick:before{border-top-style:dashed}
+canvas{display:block;width:100%;height:237px;cursor:crosshair}
+#readout{min-height:21px;margin-top:3px;color:var(--ink);font-size:12px}
+.plot p{font-size:12px}
+details{padding:14px 20px}
+summary{font-weight:600}
+.scroll{overflow-x:auto}
+details p{margin-top:10px}
+#rows{margin:10px 0 4px}
+footer{font-size:12px;color:var(--dim);margin:16px 2px 0;max-width:1000px}
+@media(max-width:930px){main,header>div{padding-left:16px;padding-right:16px}.grid{grid-template-columns:266px minmax(0,1fr);gap:12px}fieldset,.compare,.plot{padding:14px}.marks{grid-template-columns:1fr 50px 59px}}
+@media(max-width:740px){.grid{display:block}.results{margin-top:14px}.settings{grid-template-columns:repeat(3,1fr)}.marks{grid-template-columns:1fr 80px 88px}.run{padding:12px}header .right{font-size:11px}#metrics{font-size:12px}th,td{padding:6px 4px}.top p{max-width:420px}.legend{gap:12px}}
+@media(max-width:420px){.settings{grid-template-columns:1fr 1fr}header .right{display:none}.marks{grid-template-columns:1fr 60px 68px}.compare,.plot{padding:12px}}
+</style>
+</head>
+<body>
+<header><div>
+<svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 1 29 8v16l-13 7L3 24V8zM16 1v30M3 8l26 16M29 8 3 24M10 5l6 4 6-4M10 27l6-4 6 4"/></svg>
+<strong>IceEnv</strong><span>Boss wave lab</span><span class="right">LOCAL · SURROGATE MODEL</span>
+</div></header>
+<main>
+<div class="top">
+<div><h1>Compare imprint choices</h1><p>Stage 6 · Eight level 1000 Seraphs · One pre-battle choice per run</p></div>
+<div class="buttons"><button id="json" disabled>Export JSON</button><button id="csv" disabled>Export CSV</button></div>
+</div>
+<div class="grid">
+<form id="settings">
+<div class="box">
+<fieldset>
+<h3>Shared conditions</h3>
+<div class="settings">
+<label>Boss wave<select id="wave"><option>1000</option><option>1100</option><option>1200</option><option>1300</option></select></label>
+<label>Time limit (s)<input id="limit" type="number" min="1" max="1200" value="450" required></label>
+<label>First seed<input id="seed" type="number" min="0" max="2147483647" value="53" required></label>
+<label>Seeds (1–32)<input id="count" type="number" min="1" max="32" value="3" required></label>
+<label title="Chance per time step that a live soul is close enough">Proximity (%)<input id="proximity" type="number" min="0" max="100" value="100" required></label>
+<label title="Stop at this much cumulative time without control">Gap budget (s)<input id="budget" type="number" min="0" max="1200" value="0" required></label>
+</div>
+<small>Zero disables the gap budget. A positive value tests a hypothetical exposure limit.</small>
+</fieldset>
+<fieldset>
+<h3>Imprint holders</h3>
+<select aria-label="Candidate presets" id="preset">
+<option value="no_split">Remove Soul Split</option>
+<option value="no_transfer">Remove Transfer</option>
+<option value="one">One split, six stuns</option>
+<option value="no_time">Remove time stop</option>
+<option value="no_stun">Remove both stuns</option>
+<option value="baseline">Match baseline</option>
+<option value="custom">Custom allocation</option>
+</select>
+<div class="marks" id="marks"><small></small><small>Base</small><small>Test</small></div>
+<p id="slots"></p><small>Shadow Clone on all eight and Majesty on one are fixed. Unused slots stay empty.</small>
+</fieldset>
+<div class="run"><button type="submit" id="go">Run comparison</button><div role="status" id="notice">Ready.</div></div>
+</div>
+</form>
+<div class="results">
+<section class="box compare">
+<div class="metricHeader"><h2>Across seeds</h2><span id="context"></span></div>
+<div class="scroll"><table id="metrics"><thead><tr><th>Outcome</th><th class="base">Baseline</th><th class="pick">Candidate</th></tr></thead><tbody></tbody></table></div>
+<div id="paired">Calculating the first comparison…</div>
+</section>
+<section class="box plot">
+<div class="metricHeader"><h2 id="chartTitle">First seed</h2>
+<div class="tabs"><button type="button" id="hp" aria-pressed="true">Boss HP</button><button type="button" id="gap" aria-pressed="false">Control gaps</button></div></div>
+<div class="legend"><span class="base">Baseline</span><span class="pick">Candidate</span></div>
+<canvas id="chart" tabindex="0" aria-label="Trajectory comparison. Use the left and right arrow keys to inspect a time step."></canvas>
+<div id="readout" aria-live="polite"></div>
+<p>Lines stop at the end of each run. The clock marks overtime at 60 s and its cap near 416 s.</p>
+</section>
+<details class="box"><summary>Per-seed outcomes</summary><div class="scroll">
+<table id="rows"><thead><tr><th>Seed</th><th>Build</th><th>Outcome</th><th>Time</th><th>Boss HP</th><th>Gap</th><th>Near</th></tr></thead><tbody></tbody></table>
+</div><p>Near counts seconds with an active soul in range. Gap counts cumulative seconds without a freeze or stun after contact. A time cutoff leaves the outcome unknown.</p></details>
+<details class="box"><summary>How to interpret the results</summary>
+<p>The model was calibrated on isolated boss encounters from build 27012123. The baseline uses eight copies each of Transfer, time stop, Earthquake and Shadow Clone, plus two Soul Split, five Bash and one Majesty. All imprints are at rank V.</p>
+<p>Proximity controls whether an active soul is close enough for extra damage. The model stores damage during time stop and releases it at thaw. It assumes the team survives. Use the gap budget to test how sensitive the result is to that assumption.</p>
+<p>A clear means modeled damage reached the reference boss HP. Exposure stops and time cutoffs are reported separately. Clear times use cleared runs only. Matching seeds share random draws across the two builds. JSON includes the exact lineup and the first seed's trajectory.</p>
+</details>
+</div></div>
+<footer>Independent experiment · The model omits positioning, enemy retaliation and campaign progression. Alternative imprint allocations have limited validation. Simulated clears are ineligible for rankings.</footer>
+</main>
+<script nonce="__NONCE__">
+'use strict';
+const byId = id => document.getElementById(id);
+const names = {transfer:'Transfer',soul_split:'Soul Split',timeless:'Time stop',bash:'Bash',earthquake:'Earthquake'};
+const base = {transfer:8,soul_split:2,timeless:8,bash:5,earthquake:8};
+const presets = {no_split:{soul_split:0},no_transfer:{transfer:0},one:{soul_split:1,bash:6},no_time:{timeless:0},no_stun:{earthquake:0,bash:0},baseline:{}};
+const form = byId('settings'), canvas=byId('chart'), ctx=canvas.getContext('2d');
+let result=null, mode=1, focusIndex=null, area=null, busy=false;
+const seconds = n => n == null ? '—' : n.toFixed(2)+' s';
+function percent(n) {
+  if (n===0 || n===1) return String(n*100)+'%';
+  if (n<0.000001) return (100*n).toExponential(2)+'%';
+  return (100*n).toFixed(n<0.001||n>0.999?5:2)+'%';
+}
+function node(parent,tag,text) {
+  const child=document.createElement(tag);
+  if(text!==undefined) child.textContent=text;
+  parent.appendChild(child);
+  return child;
+}
+for (const [key,label] of Object.entries(names)) {
+  const grid = byId('marks');
+  node(grid,'label',label).htmlFor=key;
+  node(grid,'span',base[key]);
+  const select=node(grid,'select');
+  select.id=key;
+  for(let i=0;i<=(key==='bash'||key==='soul_split'?7:8);i++) node(select,'option',i).value=i;
+}
+function slots(){
+  const n=7-Number(byId('bash').value)-Number(byId('soul_split').value);
+  byId('slots').textContent=n+' of 7 final slots open for Bash or Soul Split.';
+}
+function applyPreset() {
+  if(byId('preset').value==='custom')return;
+  const build={...base,...presets[byId('preset').value]};
+  for(const k in build)byId(k).value=build[k];
+  slots();
+}
+function params(){
+  const cfg={build:{}};
+  for(const k of ['wave','limit','seed','count','proximity','budget'])cfg[k]=Number(byId(k).value);
+  for(const k in base)cfg.build[k]=Number(byId(k).value);
+  return cfg;
+}
+function message(text,warn=false){
+  const n=byId('notice');
+  n.classList.toggle('warn',warn);
+  n.textContent=text;
+}
+byId('preset').addEventListener('change',applyPreset);
+byId('marks').addEventListener('change',e=>{
+  byId('preset').value='custom';
+  const k=e.target.id;
+  if(['bash','soul_split'].includes(k)){
+    const other=byId(k==='bash'?'soul_split':'bash');
+    other.value=Math.min(+other.value,7-Number(e.target.value));
+  }
+  slots();
+});
+form.addEventListener('input',()=>message('Settings changed. Run again to update results.',true));
+function tableRow(target,values) {
+  const row=node(target,'tr');
+  for(const v of values)node(row,'td',v);
+}
+function render(){
+  const r=result, c=r.config, a=r.base.stats,b=r.candidate.stats;
+  byId('context').textContent='Wave '+c.wave+' · Seeds '+c.seed+'–'+(c.seed+c.count-1)+' · '+c.limit+' s';
+  byId('chartTitle').textContent='Seed '+r.trace_seed+' trajectory';
+  const body=byId('metrics').tBodies[0];
+  body.replaceChildren();
+  for(const [label,k,f] of [
+    ['Cleared','cleared',v=>v+' / '+c.count],
+    ['Time cutoff','censored',String],
+    ['Exposure stop','stress_stop',String],
+    ['Mean clear time','mean_clear_seconds',seconds],
+    ['Mean damage dealt','mean_progress',percent],
+    ['Mean control gap','mean_exposure',seconds],
+    ['Mean time in range','mean_near',seconds]]){
+    tableRow(body,[label,f(a[k]),f(b[k])]);
+  }
+  const d=r.mean_paired_delta;
+  byId('paired').textContent=d==null?'No seed cleared with both builds. Clear times cannot be paired.':
+    (d===0?'Equal mean clear times.':'Candidate averaged '+seconds(Math.abs(d))+(d>0?' slower.':' faster.'))+
+    ' Paired clears: '+r.paired_count+' of '+c.count+'.';
+  const rows=byId('rows').tBodies[0];rows.replaceChildren();
+  for(let i=0;i<c.count;i++)for(const arm of ['base','candidate']){
+    const row=r[arm].rows[i];
+    tableRow(rows,[row.seed,arm==='base'?'Baseline':'Candidate',
+      {clear:'Clear',censored:'Time cutoff',stress_stop:'Exposure stop'}[row.status],
+      seconds(row.seconds),percent(row.hp_fraction),seconds(row.exposed_seconds),seconds(row.near_seconds)]);
+  }
+  byId('json').disabled=byId('csv').disabled=false;
+  focusIndex=null;
+  draw();
+}
+async function submit(e){
+  if(e)e.preventDefault();
+  if(busy||!form.reportValidity())return;
+  const cfg=params();
+  busy=true;
+  for(const x of form.elements)x.disabled=true;
+  message('Simulating '+cfg.count+' matched seed pairs…');
+  try{
+    const response=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json','X-Ice-Lab':'__NONCE__'},body:JSON.stringify(cfg)});
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error||'Request failed.');
+    result=data;
+    render();
+    message('Done. Charts and exports show the last completed comparison.');
+  } catch(error){
+    message(error.message+' Check that the local server is running.',true);
+    if(!result)byId('paired').textContent='No comparison available yet.';
+  } finally {
+    for(const x of form.elements)x.disabled=false;
+    busy=false;
+  }
+}
+function draw(){
+  if(!result)return;
+  const traces=[result.base.trace,result.candidate.trace];
+  const width=canvas.clientWidth,height=canvas.clientHeight,ratio=window.devicePixelRatio||1;
+  canvas.width=width*ratio;canvas.height=height*ratio;ctx.scale(ratio,ratio);
+  const l=46,r=width-12,t=21,b=height-27,limit=result.config.limit;
+  area={l,r,limit};
+  const max=mode===1?1:Math.max(4,...traces.map(arr=>Math.ceil(arr[arr.length-1][2]/4)*4));
+  const x=s=>l+(r-l)*s/limit,y=v=>b-(b-t)*v/max;
+  const text=(s,u,v,align='left')=>{ctx.textAlign=align;ctx.fillStyle='#536775';ctx.fillText(s,u,v)};
+  function line(x1,y1,x2,y2,color,dash=[]){
+    ctx.beginPath();ctx.setLineDash(dash);ctx.lineWidth=1;ctx.strokeStyle=color;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  }
+  ctx.font='11px system-ui';
+  for(let i=0;i<=4;i++){
+    const v=max*i/4;
+    line(l,y(v),r,y(v),'#e1e8ea');
+    text(mode===1?(v*100)+'%':v+' s',l-7,y(v)+4,'right');
+  }
+  const steps=width<470?3:5;
+  for(let i=0;i<=steps;i++){
+    const s=limit*i/steps;
+    text(Number(s.toFixed(1))+' s',x(s),b+19,i===steps?'right':i===0?'left':'center');
+  }
+  for(const [s,label] of [[60,'Overtime'],[result.cap_seconds,'Cap']]){
+    if(s<limit){
+      line(x(s),t,x(s),b,'#93a4aa',[3,4]);
+      text(label,x(s),t-8,x(s)>r-50?'right':'left');
+    }
+  }
+  const colors=['#00796a','#b7491c'];
+  traces.forEach((arr,j)=>{
+    ctx.beginPath();ctx.lineWidth=2.5;ctx.setLineDash(j?[6,4]:[]);ctx.strokeStyle=colors[j];
+    arr.forEach((p,i)=>{if(!i)ctx.moveTo(x(p[0]),y(p[mode]));else ctx.lineTo(x(p[0]),y(p[mode]))});
+    ctx.stroke();
+    const end=arr[arr.length-1];
+    ctx.beginPath();ctx.fillStyle=colors[j];ctx.arc(x(end[0]),y(end[mode]),3.5,0,2*Math.PI);ctx.fill();
+  });
+  const readout=byId('readout');
+  if(focusIndex==null){
+    readout.textContent='Inspect the curve with a pointer or the arrow keys.';
+    return;
+  }
+  const s=focusIndex*result.step_seconds;
+  line(x(s),t,x(s),b,'#172a37');
+  const vals=traces.map((arr,i)=>{
+    if(focusIndex>=arr.length)return 'ended';
+    const v=arr[focusIndex][mode];
+    ctx.beginPath();ctx.fillStyle=colors[i];ctx.arc(x(s),y(v),4,0,2*Math.PI);ctx.fill();
+    return mode===1?percent(v):seconds(v);
+  });
+  readout.textContent=seconds(s)+'  ·  Baseline '+vals[0]+'  ·  Candidate '+vals[1];
+}
+function inspect(i){
+  if(!area)return;
+  focusIndex=Math.max(0,Math.min(Math.round(i),area.limit/result.step_seconds));
+  draw();
+}
+canvas.addEventListener('pointermove',e=>{
+  if(area)inspect((e.clientX-canvas.getBoundingClientRect().left-area.l)/(area.r-area.l)*area.limit/result.step_seconds);
+});
+canvas.addEventListener('pointerleave',()=>{focusIndex=null;draw()});
+canvas.addEventListener('keydown',e=>{
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();
+    inspect((focusIndex||0)+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?20:1));
+  }
+});
+for(const [id,m] of [['hp',1],['gap',2]])byId(id).addEventListener('click',()=>{
+  mode=m;
+  byId('hp').setAttribute('aria-pressed',String(mode===1));
+  byId('gap').setAttribute('aria-pressed',String(mode===2));
+  draw();
+});
+function download(ext) {
+  if(!result)return;
+  let text=JSON.stringify(result,null,2);
+  if(ext==='csv'){
+    const c=result.config;
+    const keys=Object.keys(result.base.rows[0]);
+    const shared=['wave','limit','proximity','budget'];
+    const rows=[['arm',...shared,...Object.keys(base),...keys]];
+    for(const arm of ['base','candidate']){
+      const build=result[arm].build;
+      for(const row of result[arm].rows)rows.push([arm,...shared.map(k=>c[k]),...Object.keys(base).map(k=>build[k]),...keys.map(k=>row[k])]);
+    }
+    text=rows.map(row=>row.join(',')).join('\r\n')+'\r\n';
+  }
+  const url=URL.createObjectURL(new Blob([text],{type:ext==='csv'?'text/csv;charset=utf-8':'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='iceenv-wave-'+result.config.wave+'-seed-'+result.trace_seed+'.'+ext;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+for(const k of ['json','csv'])byId(k).addEventListener('click',()=>download(k));
+form.addEventListener('submit',submit);
+window.addEventListener('resize',draw);
+applyPreset();
+submit();
+</script>
+</body>
+</html>

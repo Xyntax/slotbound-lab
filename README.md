@@ -9,10 +9,26 @@ Python 3.9+ and the standard library are enough.
 ```sh
 git clone https://github.com/Xyntax/slotbound-lab.git
 cd slotbound-lab
+python3 sandbox.py
+```
+
+Open the local URL printed by the server. Compare the default team with one that has no Soul Split, vary the number of holders, then export JSON or CSV. Press Control-C to stop. See the [dashboard guide](sandbox.md).
+
+| Experiment | Command | What changes |
+|---|---|---|
+| [Run fresh trials](env.md) | `python3 env.py --wave 1000` | Imprint counts, proximity and control |
+| [Search policies](search.md) | `python3 search.py --csv results.csv` | Train on one set of seeds and evaluate on another |
+| [Compare recorded lineups](comparison.md) | `python3 compare_builds.py` | Select measured seeds. Add `--seeds 54` to see the ranking change |
+| [Test the damage interaction](public_model.md) | `python3 public_model.py` | Recompute the hit ratios and compare two different models |
+| [Inspect two fights](replay.html) | Open `replay.html` locally | Scrub the HP curves for waves 1000 and 1300 |
+
+### Run without a browser
+
+```sh
 python3 env.py --wave 1000 --seeds 53 54 55
 python3 env.py --wave 1300 --limit 1200 --proximity 0.8
 python3 env.py --validate data
-python3 -m unittest -v env_test
+python3 -m unittest -v env_test experiment_test
 ```
 
 The first command after changing directories compares eight loadouts on paired seeds. Drop `--proximity` below 1 to ask how much the result depends on keeping the split soul close. A run that hits the observation limit is **censored**. Its eventual outcome is unknown.
@@ -31,6 +47,12 @@ for seed in (53, 54, 55):
 ```
 
 Use `IceEnv.reset(seed)`, `step(build)`, then `step()` for half-second observations. Decisions happen once per episode. Compare reward only within a fixed encounter and time budget. The default model assumes survival. Use `--exposure-budget 12` to stop after 12 cumulative seconds without control as a sensitivity check. This threshold is hypothetical.
+
+## Fastest measured wave-1000 build
+
+**Eight Seraphs with two Volley users** had the lowest mean time among the six lineups that completed all three paired tests. Each carried **Timeless, Earthquake, Transfer and Shadow Clone**. The fifth imprint was **Majesty ×1, Soul Split ×2, Volley ×2 and Bash ×3**, all rank V. This took **352.95 s** on average, saving **4.94 s** over the baseline. Buildup was faster on seed 54. A seventh team timed out during screening. [Check all 19 observations](comparison.md).
+
+The wave-1300 replay uses the **baseline** with five Bash and no Volley. The two-Volley variant was tested at wave 1000 only. The measured comparisons include classes and imprints outside the action set of the public model. Use `compare_builds.py` to inspect those observations, and `env.py` for new simulations within its narrower action space.
 
 ## What the evidence supports
 
