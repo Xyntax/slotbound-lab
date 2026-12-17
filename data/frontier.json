@@ -1,0 +1,317 @@
+[
+ {
+  "outcome": "win",
+  "forces": "blood|deep",
+  "seconds": 384.9083,
+  "ticks": 24313,
+  "deaths": 0,
+  "firstMax": 1.6088984794456e+21,
+  "peakMax": 1.6088984794456e+21,
+  "firstAtk": 3943709981,
+  "minRatio": 0,
+  "lastHP": 0,
+  "soulFrames": 23118,
+  "nearFrames": 23118,
+  "minDistance": 5.21853,
+  "config": {
+   "wave": 1100,
+   "stage": 6,
+   "level": 1000,
+   "seed": 53,
+   "atk": 1,
+   "hp": 1,
+   "team": [
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "majesty"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "soul_split"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "soul_split"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "bash"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "bash"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "bash"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "bash"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "bash"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "outcome": "win",
+  "forces": "ash|royal",
+  "seconds": 419.2667,
+  "ticks": 26483,
+  "deaths": 0,
+  "firstMax": 6.3694253702259e+22,
+  "peakMax": 6.3694253702259e+22,
+  "firstAtk": 20963546064,
+  "minRatio": 0,
+  "lastHP": 0,
+  "soulFrames": 25275,
+  "nearFrames": 25275,
+  "minDistance": 5.21853,
+  "config": {
+   "wave": 1200,
+   "stage": 6,
+   "level": 1000,
+   "seed": 53,
+   "atk": 1,
+   "hp": 1,
+   "team": [
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "majesty"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "soul_split"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "soul_split"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "bash"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "bash"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "bash"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "bash"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "bash"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "outcome": "timeout",
+  "forces": "royal|frost",
+  "seconds": 450.015,
+  "ticks": 28425,
+  "deaths": -1,
+  "firstMax": 2.44131709656234e+24,
+  "peakMax": 2.44131709656234e+24,
+  "firstAtk": 124808035443,
+  "minRatio": 0.87975681578881,
+  "lastHP": 2.14776535520247e+24,
+  "soulFrames": 27292,
+  "nearFrames": 27292,
+  "minDistance": 5.21853,
+  "config": {
+   "wave": 1300,
+   "stage": 6,
+   "level": 1000,
+   "seed": 53,
+   "atk": 1,
+   "hp": 1,
+   "team": [
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "majesty"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "soul_split"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "soul_split"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "bash"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "bash"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "bash"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "bash"
+     ]
+    },
+    {
+     "id": "A50a3",
+     "marks": [
+      "timeless",
+      "earthquake",
+      "transfer",
+      "shadow_clone",
+      "bash"
+     ]
+    }
+   ]
+  }
+ }
+]

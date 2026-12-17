@@ -1,0 +1,117 @@
+[
+ {
+  "t": 60,
+  "base": {
+   "t": 60,
+   "input": 10000,
+   "timeOfFork": 4.6866667,
+   "distance": 10.0,
+   "before": 8916768394,
+   "after": 8916761674,
+   "damage": 6720
+  },
+  "transfer": {
+   "t": 60,
+   "input": 10000,
+   "timeOfFork": 4.6866667,
+   "distance": 10.0,
+   "before": 8916768394,
+   "after": 8916760464,
+   "damage": 7930
+  },
+  "ratio": 0.1800595238095238,
+  "multiplier": 1.0
+ },
+ {
+  "t": 90,
+  "base": {
+   "t": 90,
+   "input": 10000,
+   "timeOfFork": 4.6866667,
+   "distance": 10.0,
+   "before": 8916768394,
+   "after": 8916729798,
+   "damage": 38596
+  },
+  "transfer": {
+   "t": 90,
+   "input": 10000,
+   "timeOfFork": 4.6866667,
+   "distance": 10.0,
+   "before": 8916768394,
+   "after": 8916689898,
+   "damage": 78496
+  },
+  "ratio": 1.0337858845476215,
+  "multiplier": 5.7434911729132585
+ },
+ {
+  "t": 120,
+  "base": {
+   "t": 120,
+   "input": 10000,
+   "timeOfFork": 4.6866667,
+   "distance": 10.0,
+   "before": 8916768394,
+   "after": 8916546717,
+   "damage": 221677
+  },
+  "transfer": {
+   "t": 120,
+   "input": 10000,
+   "timeOfFork": 4.6866667,
+   "distance": 10.0,
+   "before": 8916768394,
+   "after": 8915230442,
+   "damage": 1537952
+  },
+  "ratio": 5.937805906792315,
+  "multiplier": 32.98769085333252
+ },
+ {
+  "t": 150,
+  "base": {
+   "t": 150,
+   "input": 10000,
+   "timeOfFork": 4.6866667,
+   "distance": 10.0,
+   "before": 8916768394,
+   "after": 8915495192,
+   "damage": 1273202
+  },
+  "transfer": {
+   "t": 150,
+   "input": 10000,
+   "timeOfFork": 4.6866667,
+   "distance": 10.0,
+   "before": 8916768394,
+   "after": 8872074284,
+   "damage": 44694110
+  },
+  "ratio": 34.10370703156294,
+  "multiplier": 189.46451123090677
+ },
+ {
+  "t": 180,
+  "base": {
+   "t": 180,
+   "input": 10000,
+   "timeOfFork": 4.6866667,
+   "distance": 10.0,
+   "before": 8916768394,
+   "after": 8909455772,
+   "damage": 7312622
+  },
+  "transfer": {
+   "t": 180,
+   "input": 10000,
+   "timeOfFork": 4.6866667,
+   "distance": 10.0,
+   "before": 8916768394,
+   "after": 7477104709,
+   "damage": 1439663685
+  },
+  "ratio": 195.87380053283215,
+  "multiplier": 1088.1877478350382
+ }
+]
