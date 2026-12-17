@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">Stage 6 · Wave 93 · Simulated battle</title>
+  <desc id="desc">Recorded simulation at 7.695 seconds on stage 6, wave 93. Teal circles show allies, orange diamonds show enemies, yellow points show projectiles and purple rings show split souls.</desc>
+  <!-- data/battle.json, trace[81], tick 486. Trails join sampled positions of current units. -->
+  <defs>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#0a1929"/><stop offset=".62" stop-color="#103641"/><stop offset="1" stop-color="#112637"/>
+    </linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse" x="5" y="13">
+      <path d="M0 42V0H42" stroke="#6ab2bc" fill="none" stroke-opacity=".22"/>
+      <path d="M0 3V0H3" stroke="#a3deea" fill="none" stroke-opacity=".55" stroke-width="2"/>
+    </pattern>
+    <linearGradient id="fade"><stop offset=".27" stop-color="#0a1929"/><stop offset=".57" stop-color="#0b1d2b" stop-opacity="0"/></linearGradient>
+    <linearGradient id="path"><stop stop-color="#61e2c7" stop-opacity=".05"/><stop offset="1" stop-color="#61e2c7" stop-opacity=".76"/></linearGradient>
+  </defs>
+  <rect width="1280" height="320" rx="22" fill="url(#field)"/>
+  <rect width="1280" height="320" rx="22" fill="url(#grid)"/>
+  <rect width="1280" height="320" rx="22" fill="url(#fade)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <path transform="translate(55 57) scale(1.22)" d="M16 1 29 8v16l-13 7L3 24V8zM16 1v30M3 8 29 24M29 8 3 24M10 5l6 4 6-4M10 27l6-4 6 4" stroke="#68ecd2" fill="none" stroke-width="2"/>
+    <text x="110" y="83" font-weight="bold" font-size="18" letter-spacing="3.6" fill="#8fe6d8">STAGE 06  /  REPLAY</text>
+    <text x="53" y="180" font-weight="bold" font-size="86" letter-spacing="-3.4" fill="#f2fbff">Wave <tspan fill="#61e5cb">93</tspan></text>
+    <text x="58" y="241" font-size="24" fill="#c5dbe4">Seed 53<tspan fill="#6f969f">  ·  </tspan>Update 486<tspan fill="#6f969f">  ·  </tspan>7.695 s</text>
+  </g>
+  <g font-family="Menlo, Consolas, monospace" font-weight="bold" font-size="17" fill="#b6d4da" letter-spacing="1.5">
+    <text x="722" y="42">SAMPLE 82 / 205</text>
+    <text x="1219" y="42" text-anchor="end">19.38 s TOTAL</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="713.3,83.5 722.5,84.9 731.8,86.5 739.9,82.2 747.2,81.1 747.2,81.1" stroke="url(#path)" stroke-width="2.2"/>
+    <polyline points="713.4,144.6 722.7,144.3 745.9,146.7 746.0,146.8" stroke="url(#path)" stroke-width="2.2"/>
+    <polyline points="713.3,243.2 722.5,241.6 746.2,236.9 750.1,236.1 762.5,236.5 788.1,234.2 812.4,229.8 827.2,227.0 827.2,227.0" stroke="url(#path)" stroke-width="2.2"/>
+    <polyline points="621.6,83.5 630.9,84.6 654.8,87.8 678.6,90.4 694.0,88.5 707.9,86.3 720.4,81.1 728.7,81.1 740.9,81.1 751.5,81.1 751.5,81.1" stroke="url(#path)" stroke-width="2.2"/>
+    <polyline points="620.4,144.6 630.0,144.4 654.0,143.9 678.0,142.7 688.5,141.2 693.3,140.4 708.9,139.4 714.6,138.3 722.9,135.6 741.3,137.5 741.3,137.4" stroke="url(#path)" stroke-width="2.2"/>
+    <polyline points="621.6,243.2 630.9,241.9 654.7,238.3 678.5,234.5 701.0,231.0 724.8,227.4 748.6,223.9 772.4,220.3 793.9,219.0 803.7,227.5 818.3,237.6 842.8,242.1 860.8,239.3 860.8,239.3" stroke="url(#path)" stroke-width="2.2"/>
+    <polyline points="530.0,83.5 539.3,84.4 563.2,87.0 587.1,89.1 609.7,89.9 633.7,90.5 657.7,90.9 679.9,91.6 693.4,92.8 704.6,96.7 706.6,99.6 710.4,100.2 723.4,106.9 725.5,121.1 729.9,120.6 737.3,120.5 737.3,120.5" stroke="url(#path)" stroke-width="2.2"/>
+    <polyline points="531.1,144.6 540.2,144.4 564.2,144.0 588.1,143.1 610.7,141.0 634.6,138.7 658.5,136.1 682.4,133.5 695.2,129.4 700.6,137.2 703.8,140.0 706.9,139.4 710.4,139.1 719.1,134.5 736.1,109.2 736.1,109.1" stroke="url(#path)" stroke-width="2.2"/>
+    <polyline points="775.7,81.6 781.0,82.7 781.0,82.7" stroke="url(#path)" stroke-width="2.2"/>
+    <polyline points="773.0,144.6 782.2,143.1 782.2,143.1" stroke="url(#path)" stroke-width="2.2"/>
+    <polyline points="775.7,261.3 799.0,254.0 811.8,249.5 835.1,242.3 858.3,234.9 881.6,227.6 888.1,225.5 888.1,225.5" stroke="url(#path)" stroke-width="2.2"/>
+    <polyline points="684.1,81.5 704.9,85.2 718.1,89.0 725.8,86.5 746.6,82.1 770.0,81.1 778.2,81.1 792.8,82.1 792.8,82.1" stroke="url(#path)" stroke-width="2.2"/>
+    <polyline points="682.6,144.5 700.2,143.9 713.0,136.4 716.9,124.9 722.9,122.4 746.7,120.2 765.6,115.1 767.7,116.4 770.9,117.5 775.1,118.7 775.1,118.7" stroke="url(#path)" stroke-width="2.2"/>
+    <polyline points="684.1,231.1 707.9,227.7 727.4,221.9 745.2,212.5 767.1,207.4 790.3,204.3 811.1,197.8 814.2,195.6 814.2,195.6" stroke="url(#path)" stroke-width="2.2"/>
+    <polyline points="592.5,95.4 616.4,97.7 640.3,99.5 658.6,102.1 676.3,107.4 692.9,108.2 709.0,110.4 725.1,106.9 742.2,116.6 745.6,119.1 772.8,118.4 774.0,118.6" stroke="url(#path)" stroke-width="2.2"/>
+    <polyline points="593.3,182.2 617.3,182.2 641.3,182.2 665.3,182.2 689.3,182.2 713.2,182.2 737.2,182.2 761.2,182.2 785.2,182.2 791.1,180.2 805.9,179.8 805.9,179.8" stroke="url(#path)" stroke-width="2.2"/>
+    <polyline points="1197.9,199.1 1184.8,199.1 1171.5,199.1 1158.2,199.1 1144.8,199.1 1131.5,199.1 1118.2,199.1 1104.9,199.1 1095.2,199.1 1095.2,199.1" stroke="#ffaf78" stroke-opacity=".47" stroke-width="2.1" stroke-dasharray="5 6"/>
+    <polyline points="1155.9,231.8 1141.5,231.8 1127.1,231.8 1112.7,231.8 1098.3,231.8 1083.9,231.8 1069.5,231.8 1055.1,231.8 1044.7,232.3 1040.0,232.2 1036.8,232.2 1036.8,232.2" stroke="#ffaf78" stroke-opacity=".47" stroke-width="2.1" stroke-dasharray="5 6"/>
+    <polyline points="1197.8,117.3 1178.6,111.3 1155.7,104.7 1132.2,103.8 1108.7,103.8 1085.3,103.8 1061.8,103.8 1038.4,102.8 1023.4,98.7 1025.7,96.2 1025.7,96.2" stroke="#ffaf78" stroke-opacity=".47" stroke-width="2.1" stroke-dasharray="5 6"/>
+    <polyline points="1191.2,127.2 1174.1,133.7 1156.5,140.4 1139.5,141.3 1122.5,141.3 1105.4,141.3 1088.3,141.3 1071.3,141.3 1059.0,141.3 1059.0,141.3" stroke="#ffaf78" stroke-opacity=".47" stroke-width="2.1" stroke-dasharray="5 6"/>
+  </g>
+  <g fill="#63ebd2" stroke="#0c2c36" stroke-width="2.3">
+    <circle cx="747.2" cy="81.1" r="10"/>
+    <circle cx="746.0" cy="146.8" r="10"/>
+    <circle cx="827.2" cy="227.0" r="10"/>
+    <circle cx="751.5" cy="81.1" r="10"/>
+    <circle cx="741.3" cy="137.4" r="10"/>
+    <circle cx="860.8" cy="239.3" r="10"/>
+    <circle cx="737.3" cy="120.5" r="10"/>
+    <circle cx="736.1" cy="109.1" r="10"/>
+    <circle cx="781.0" cy="82.7" r="7" fill="#103441" stroke="#61e5cb"/>
+    <circle cx="782.2" cy="143.1" r="7" fill="#103441" stroke="#61e5cb"/>
+    <circle cx="888.1" cy="225.5" r="7" fill="#103441" stroke="#61e5cb"/>
+    <circle cx="792.8" cy="82.1" r="7" fill="#103441" stroke="#61e5cb"/>
+    <circle cx="775.1" cy="118.7" r="7" fill="#103441" stroke="#61e5cb"/>
+    <circle cx="814.2" cy="195.6" r="7" fill="#103441" stroke="#61e5cb"/>
+    <circle cx="774.0" cy="118.6" r="7" fill="#103441" stroke="#61e5cb"/>
+    <circle cx="805.9" cy="179.8" r="7" fill="#103441" stroke="#61e5cb"/>
+  </g>
+  <g fill="#ff985b" stroke="#ffd5a8" stroke-width="1.6">
+    <path transform="translate(1095.2,199.1)" d="M0-12 12 0 0 12-12 0Z"/>
+    <path transform="translate(1036.8,232.2)" d="M0-12 12 0 0 12-12 0Z"/>
+    <path transform="translate(1025.7,96.2)" d="M0-12 12 0 0 12-12 0Z"/>
+    <path transform="translate(1059.0,141.3)" d="M0-12 12 0 0 12-12 0Z"/>
+  </g>
+  <g fill="none" stroke="#cba4ff" stroke-width="3">
+    <circle cx="1055.5" cy="101.8" r="12"/>
+    <circle cx="1066.7" cy="232.3" r="12"/>
+  </g>
+  <g fill="#ffda7b">
+    <circle cx="1098.4" cy="138.4" r="3.8"/>
+    <circle cx="1057.7" cy="132.4" r="3.8"/>
+    <circle cx="1002.6" cy="119.0" r="3.8"/>
+    <circle cx="1002.6" cy="119.0" r="3.8"/>
+    <circle cx="979.7" cy="131.1" r="3.8"/>
+    <circle cx="967.5" cy="127.9" r="3.8"/>
+    <circle cx="962.6" cy="118.3" r="3.8"/>
+    <circle cx="980.8" cy="122.2" r="3.8"/>
+    <circle cx="937.2" cy="119.5" r="3.8"/>
+    <circle cx="978.7" cy="109.9" r="3.8"/>
+    <circle cx="982.7" cy="130.3" r="3.8"/>
+    <circle cx="984.5" cy="224.9" r="3.8"/>
+    <circle cx="969.7" cy="120.6" r="3.8"/>
+    <circle cx="995.3" cy="230.9" r="3.8"/>
+    <circle cx="910.7" cy="137.1" r="3.8"/>
+    <circle cx="960.8" cy="232.9" r="3.8"/>
+    <circle cx="859.2" cy="118.4" r="3.8"/>
+    <circle cx="859.2" cy="118.4" r="3.8"/>
+    <circle cx="833.3" cy="150.5" r="3.8"/>
+    <circle cx="827.4" cy="142.1" r="3.8"/>
+    <circle cx="949.8" cy="233.0" r="3.8"/>
+    <circle cx="822.4" cy="117.6" r="3.8"/>
+    <circle cx="841.6" cy="118.0" r="3.8"/>
+    <circle cx="799.0" cy="115.0" r="3.8"/>
+    <circle cx="842.0" cy="81.9" r="3.8"/>
+    <circle cx="843.8" cy="138.5" r="3.8"/>
+    <circle cx="831.8" cy="110.8" r="3.8"/>
+    <circle cx="864.1" cy="182.1" r="3.8"/>
+    <circle cx="926.4" cy="208.0" r="3.8"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#d6e5ee">
+    <circle cx="729" cy="289" r="7" fill="#63ebd2"/><text x="745" y="295">Allies</text>
+    <path d="M830 280l9 9-9 9-9-9Z" fill="#ff985b"/><text x="847" y="295">Enemies</text>
+    <circle cx="956" cy="289" r="4.5" fill="#ffda7b"/><text x="971" y="295">Projectiles</text>
+    <circle cx="1096" cy="289" r="8" stroke="#cba4ff" stroke-width="2.5" fill="none"/><text x="1114" y="295">Split souls</text>
+  </g>
+</svg>

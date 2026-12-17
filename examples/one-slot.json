@@ -1,0 +1,1 @@
+{"id":"one-slot","model":"squad","detail":"summary","config":{"seed":53,"count":3,"limit":90,"enemies":1,"hp":24000,"atk":0,"spawn":0,"range":100,"mode":"boss","a":[{"id":"A50a3","level":250,"x":390,"y":175,"marks":{"soul_split":5}}],"b":[{"id":"A50a3","level":250,"x":390,"y":175,"marks":{"soul_split":5,"transfer":5}}]}}
